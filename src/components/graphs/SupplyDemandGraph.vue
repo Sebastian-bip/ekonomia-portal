@@ -228,7 +228,7 @@ const PRESETS: Record<string, SdPresetConfig> = {
     qtyUnit: '',
     priceDecimals: 1,
     qtyDecimals: 0,
-    note: 'Wiążąca cena maksymalna (P < P*, np. 4 zł) wywołuje trwały niedobór. Wiążąca cena minimalna (P > P*) wywołuje trwałą nadwyżkę.',
+    note: 'Punkt równowagi (pr = P*, Qr = Q*) = 6 zł, 40. Wiążąca cena maksymalna (p_max < pr, np. 4 zł) → niedobór (Qd > Qs). Wiążąca cena minimalna (p_min > pr) → nadwyżka (Qs > Qd). Cena poza przedziałem nie wiąże.',
   },
 };
 

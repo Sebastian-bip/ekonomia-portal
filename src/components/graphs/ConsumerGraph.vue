@@ -68,6 +68,18 @@ const curveOpt = computed(() => buildIndifferencePath(opt.value.utility));
 const curveHigh = computed(() => buildIndifferencePath(opt.value.utility * 1.28));
 
 const ticks = [0, 5, 10, 15, 20];
+
+const isDrawing = computed(() => props.preset === 'budget-drawing');
+const scenario = (kind: 'parallel' | 'rotate' | 'proportional'): void => {
+  reset();
+  if (kind === 'parallel') income.value = 140;
+  else if (kind === 'rotate') px.value = 15;
+  else {
+    income.value = 150;
+    px.value = 15;
+    py.value = 15;
+  }
+};
 </script>
 
 <template>
@@ -165,7 +177,26 @@ const ticks = [0, 5, 10, 15, 20];
         <text :x="xOf(Math.min(maxAxis - 3, opt.xStar * 2.1))" :y="yOf(Math.max(1.2, (opt.utility * opt.utility) / Math.min(maxAxis - 3, opt.xStar * 2.1))) - 6" font-size="11.5" font-weight="700" fill="var(--color-macro)">
           U* (styczna)
         </text>
+        <g v-if="isDrawing">
+          <circle :cx="xOf(0)" :cy="yOf(Math.min(maxAxis, opt.maxY))" r="5" fill="var(--color-rose)" />
+          <text :x="xOf(0) + 9" :y="yOf(Math.min(maxAxis, opt.maxY)) + 14" font-size="11.5" font-weight="700" fill="var(--color-rose)">A(0; Dk/cy = {{ opt.maxY.toFixed(1) }})</text>
+          <circle :cx="xOf(Math.min(maxAxis, opt.maxX))" :cy="yOf(0)" r="5" fill="var(--color-rose)" />
+          <text :x="xOf(Math.min(maxAxis, opt.maxX)) - 6" :y="yOf(0) - 10" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--color-rose)">B(Dk/cx = {{ opt.maxX.toFixed(1) }}; 0)</text>
+          <text :x="xOf(opt.maxX * 0.8) + 8" :y="yOf(opt.maxY * 0.2) + 20" font-size="11.5" font-weight="700" fill="var(--color-micro)">nachylenie −cx/cy = −{{ opt.mrs.toFixed(2) }}</text>
+        </g>
       </svg>
+    </div>
+
+    <div v-if="isDrawing" class="graph-readout" style="flex-direction: column; align-items: flex-start">
+      <span class="readout-item"><strong>Dk = cx·Qx + cy·Qy</strong> &nbsp;⇒&nbsp; <strong>Qy = −(cx/cy)·Qx + Dk/cy</strong></span>
+      <span class="readout-item">Dk = {{ income }}, cx = {{ px.toFixed(1) }}, cy = {{ py.toFixed(1) }}</span>
+      <span class="readout-item">Jak narysować (kolokwium): 1) A(0; Dk/cy) na osi Qy, 2) B(Dk/cx; 0) na osi Qx, 3) połącz A i B (nachylenie −cx/cy).</span>
+      <span class="readout-item">Optimum E: styczność Kss = MRS = cx/cy = {{ opt.mrs.toFixed(2) }}; II prawo Gossena: Użk(x)/cx = Użk(y)/cy.</span>
+    </div>
+    <div v-if="isDrawing && interactive" class="graph-controls" style="flex-direction: row; flex-wrap: wrap; gap: 0.45rem">
+      <button type="button" class="pill-btn" @click="scenario('parallel')">Przesunięcie równoległe (↑Dk)</button>
+      <button type="button" class="pill-btn" @click="scenario('rotate')">Obrót (↑cx)</button>
+      <button type="button" class="pill-btn" @click="scenario('proportional')">Dk, cx, cy ×1,5 → brak zmiany (Slajd 22)</button>
     </div>
 
     <div class="graph-readout">

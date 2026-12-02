@@ -1,23 +1,41 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { AlertTriangle, BookOpen, Search, Sigma, Sparkles } from 'lucide-vue-next';
+import { AlertTriangle, BookOpen, FileSpreadsheet, Search, Sigma, Sparkles } from 'lucide-vue-next';
 import { formulaEntries, glossaryEntries } from '@/data';
 import type { Track } from '@/types/economics';
+import { useStudyState } from '@/composables/useStudyState';
 import MathFormula from '@/components/MathFormula.vue';
+import BareFormulaTrainer from '@/components/BareFormulaTrainer.vue';
 
-type RefTab = 'wzory' | 'definicje';
+type RefTab = 'wzory' | 'definicje' | 'trener-10-12';
+type RefScopeFilter = 'all' | '1012' | Track;
 
 const route = useRoute();
-const activeTab = ref<RefTab>(route.query.tab === 'definicje' ? 'definicje' : 'wzory');
-const trackFilter = ref<'all' | Track>('all');
+const { examSheetMode, toggleExamSheetMode } = useStudyState();
+
+function resolveRefTab(raw: unknown): RefTab {
+  if (raw === 'definicje') return 'definicje';
+  if (raw === 'trener-10-12' || raw === 'trener') return 'trener-10-12';
+  return 'wzory';
+}
+
+const activeTab = ref<RefTab>(resolveRefTab(route.query.tab));
+const trackFilter = ref<RefScopeFilter>('all');
 const searchQuery = ref(typeof route.query.q === 'string' ? route.query.q : '');
+
+const tabOrder: RefTab[] = ['wzory', 'definicje', 'trener-10-12'];
+const tabRefs = ref<Record<string, HTMLButtonElement | null>>({});
+
+function setTabRef(id: RefTab, el: unknown): void {
+  tabRefs.value[id] = el instanceof HTMLButtonElement ? el : null;
+}
 
 watch(
   () => route.query,
   (q) => {
-    if (q.tab === 'definicje' || q.tab === 'wzory') {
-      activeTab.value = q.tab;
+    if (typeof q.tab === 'string') {
+      activeTab.value = resolveRefTab(q.tab);
     }
     if (typeof q.q === 'string') {
       searchQuery.value = q.q;
@@ -25,10 +43,18 @@ watch(
   },
 );
 
+const hasExplicitFormula1012 = computed(() => formulaEntries.some((f) => f.is1012Scope === true));
+const hasExplicitGlossary1012 = computed(() => glossaryEntries.some((g) => g.is1012Scope === true));
+
 const filteredFormulas = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
   return formulaEntries.filter((f) => {
-    if (trackFilter.value !== 'all' && f.track !== trackFilter.value) return false;
+    if (trackFilter.value === '1012') {
+      const matches1012 = hasExplicitFormula1012.value ? f.is1012Scope === true : f.track === 'micro';
+      if (!matches1012) return false;
+    } else if (trackFilter.value !== 'all' && f.track !== trackFilter.value) {
+      return false;
+    }
     if (!q) return true;
     const hay = `${f.name} ${f.category} ${f.plainReading} ${f.whenToUse} ${f.latex}`.toLowerCase();
     return hay.includes(q);
@@ -38,17 +64,30 @@ const filteredFormulas = computed(() => {
 const filteredGlossary = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
   return glossaryEntries.filter((g) => {
-    if (trackFilter.value !== 'all' && g.track !== trackFilter.value) return false;
+    if (trackFilter.value === '1012') {
+      const matches1012 = hasExplicitGlossary1012.value ? g.is1012Scope === true : g.track === 'micro';
+      if (!matches1012) return false;
+    } else if (trackFilter.value !== 'all' && g.track !== trackFilter.value) {
+      return false;
+    }
     if (!q) return true;
     const hay = `${g.term} ${g.englishTerm ?? ''} ${g.category} ${g.definition} ${g.example ?? ''}`.toLowerCase();
     return hay.includes(q);
   });
 });
 
-function onTabKeydown(event: KeyboardEvent): void {
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+function onTabKeydown(event: KeyboardEvent, index: number): void {
+  let nextIdx: number | null = null;
+  if (event.key === 'ArrowRight') nextIdx = (index + 1) % tabOrder.length;
+  else if (event.key === 'ArrowLeft') nextIdx = (index - 1 + tabOrder.length) % tabOrder.length;
+  else if (event.key === 'Home') nextIdx = 0;
+  else if (event.key === 'End') nextIdx = tabOrder.length - 1;
+
+  if (nextIdx !== null) {
     event.preventDefault();
-    activeTab.value = activeTab.value === 'wzory' ? 'definicje' : 'wzory';
+    const target = tabOrder[nextIdx];
+    activeTab.value = target;
+    tabRefs.value[target]?.focus();
   }
 }
 </script>
@@ -66,41 +105,64 @@ function onTabKeydown(event: KeyboardEvent): void {
 
     <!-- Search & Track Controls -->
     <section class="ref-controls card" aria-label="Wyszukiwarka wzorów i definicji">
-      <label class="search-box">
-        <Search :size="16" aria-hidden="true" />
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Szukaj wzoru lub pojęcia (np. deflator, punkt środkowy, DWL, MRS, PKB)…"
-          aria-label="Szukaj w ściągawce"
-        />
-      </label>
+      <div class="ref-controls-row">
+        <label class="search-box">
+          <Search :size="16" aria-hidden="true" />
+          <input
+            v-model="searchQuery"
+            type="search"
+            placeholder="Szukaj wzoru lub pojęcia (np. deflator, punkt środkowy, DWL, MRS, PKB)…"
+            aria-label="Szukaj w ściągawce"
+          />
+        </label>
 
-      <div class="pill-group" role="group" aria-label="Filtruj dział">
-        <button
-          type="button"
-          class="pill-btn"
-          :aria-pressed="trackFilter === 'all'"
-          @click="trackFilter = 'all'"
-        >
-          Wszystkie
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          :aria-pressed="trackFilter === 'micro'"
-          @click="trackFilter = 'micro'"
-        >
-          Mikroekonomia
-        </button>
-        <button
-          type="button"
-          class="pill-btn is-macro"
-          :aria-pressed="trackFilter === 'macro'"
-          @click="trackFilter = 'macro'"
-        >
-          Makroekonomia
-        </button>
+        <div class="pill-group" role="group" aria-label="Filtruj dział i zakres">
+          <button
+            type="button"
+            class="pill-btn is-priority"
+            :aria-pressed="trackFilter === '1012'"
+            @click="trackFilter = '1012'"
+          >
+            Tylko zakres 10.12
+          </button>
+          <button
+            type="button"
+            class="pill-btn"
+            :aria-pressed="trackFilter === 'all'"
+            @click="trackFilter = 'all'"
+          >
+            Wszystkie
+          </button>
+          <button
+            type="button"
+            class="pill-btn"
+            :aria-pressed="trackFilter === 'micro'"
+            @click="trackFilter = 'micro'"
+          >
+            Mikroekonomia
+          </button>
+          <button
+            type="button"
+            class="pill-btn is-macro"
+            :aria-pressed="trackFilter === 'macro'"
+            @click="trackFilter = 'macro'"
+          >
+            Makroekonomia
+          </button>
+        </div>
+      </div>
+
+      <div class="ref-sheet-toggle-row">
+        <label class="switch-label">
+          <input
+            type="checkbox"
+            v-bind="{ switch: '' }"
+            class="ui-switch is-trap"
+            :checked="examSheetMode"
+            @change="toggleExamSheetMode()"
+          />
+          <span>Widok jak na kolokwium 10.12 (ukryj opis symboli)</span>
+        </label>
       </div>
     </section>
 
@@ -114,29 +176,48 @@ function onTabKeydown(event: KeyboardEvent): void {
       >
         <button
           id="ref-tab-wzory"
+          :ref="(el) => setTabRef('wzory', el)"
           type="button"
           role="tab"
           class="tab-btn"
           :aria-selected="activeTab === 'wzory'"
           :tabindex="activeTab === 'wzory' ? 0 : -1"
+          :focusgroupstart="activeTab === 'wzory' ? '' : undefined"
           @click="activeTab = 'wzory'"
-          @keydown="onTabKeydown"
+          @keydown="onTabKeydown($event, 0)"
         >
           <Sigma :size="16" aria-hidden="true" />
           <span>Wzory matematyczne ({{ filteredFormulas.length }})</span>
         </button>
         <button
           id="ref-tab-definicje"
+          :ref="(el) => setTabRef('definicje', el)"
           type="button"
           role="tab"
           class="tab-btn"
           :aria-selected="activeTab === 'definicje'"
           :tabindex="activeTab === 'definicje' ? 0 : -1"
+          :focusgroupstart="activeTab === 'definicje' ? '' : undefined"
           @click="activeTab = 'definicje'"
-          @keydown="onTabKeydown"
+          @keydown="onTabKeydown($event, 1)"
         >
           <BookOpen :size="16" aria-hidden="true" />
           <span>Słownik definicji ({{ filteredGlossary.length }})</span>
+        </button>
+        <button
+          id="ref-tab-trener-10-12"
+          :ref="(el) => setTabRef('trener-10-12', el)"
+          type="button"
+          role="tab"
+          class="tab-btn is-1012-tab"
+          :aria-selected="activeTab === 'trener-10-12'"
+          :tabindex="activeTab === 'trener-10-12' ? 0 : -1"
+          :focusgroupstart="activeTab === 'trener-10-12' ? '' : undefined"
+          @click="activeTab = 'trener-10-12'"
+          @keydown="onTabKeydown($event, 2)"
+        >
+          <FileSpreadsheet :size="16" aria-hidden="true" />
+          <span>Trener wzorów bez symboli (Arkusz 10.12)</span>
         </button>
       </div>
 
@@ -159,6 +240,9 @@ function onTabKeydown(event: KeyboardEvent): void {
                   {{ item.track === 'macro' ? 'Makro' : 'Mikro' }}
                 </span>
                 <span class="badge badge-neutral">{{ item.category }}</span>
+                <span v-if="item.guidelineNumber" class="badge badge-trap">
+                  Pkt {{ item.guidelineNumber }} (10.12)
+                </span>
               </div>
               <RouterLink :to="`/temat/${item.topicSlug}`" class="topic-link">
                 Temat wykładu →
@@ -171,6 +255,8 @@ function onTabKeydown(event: KeyboardEvent): void {
               :latex="item.latex"
               :plain-reading="item.plainReading"
               :symbols="item.symbols"
+              :bare-mode="examSheetMode"
+              :allow-local-bare-toggle="true"
             />
 
             <p class="when-to-use">
@@ -229,6 +315,18 @@ function onTabKeydown(event: KeyboardEvent): void {
           </div>
         </div>
       </div>
+
+      <!-- BARE FORMULA TRAINER PANEL (ARKUSZ 10.12) -->
+      <div
+        role="tabpanel"
+        aria-labelledby="ref-tab-trener-10-12"
+        :hidden="activeTab === 'trener-10-12' ? undefined : 'until-found'"
+        @beforematch="activeTab = 'trener-10-12'"
+      >
+        <div class="ref-panel-inner">
+          <BareFormulaTrainer />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -257,10 +355,34 @@ function onTabKeydown(event: KeyboardEvent): void {
 .ref-controls {
   padding: 1rem 1.15rem;
   display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ref-controls-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
+}
+
+.ref-sheet-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+
+.pill-btn.is-priority[aria-pressed='true'] {
+  background: var(--color-trap);
+  border-color: var(--color-trap);
+  color: var(--bg-canvas);
+}
+
+.tab-btn.is-1012-tab:not([aria-selected='true']) {
+  color: var(--color-trap);
 }
 
 .search-box {

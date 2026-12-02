@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { BookOpen, Calculator, FileText, Hash, Search, Sigma, X } from 'lucide-vue-next';
+import { BookOpen, Calculator, ClipboardCheck, FileText, Hash, Search, Sigma, X } from 'lucide-vue-next';
 import { buildSearchIndex } from '@/data';
 import { registerSearchOpener } from '@/composables/useStudyState';
 import type { SearchResultItem } from '@/types/economics';
@@ -17,7 +17,9 @@ const allItems = computed(() => buildSearchIndex());
 const results = computed<SearchResultItem[]>(() => {
   const q = query.value.trim().toLowerCase();
   if (!q) {
-    return allItems.value.slice(0, 10);
+    const guidelineItems = allItems.value.filter((item) => item.kind === 'guideline');
+    const topicItems = allItems.value.filter((item) => item.kind === 'topic');
+    return [...guidelineItems, ...topicItems].slice(0, 12);
   }
   const tokens = q.split(/\s+/).filter(Boolean);
   return allItems.value
@@ -30,6 +32,8 @@ const results = computed<SearchResultItem[]>(() => {
 
 function kindLabel(kind: SearchResultItem['kind']): string {
   switch (kind) {
+    case 'guideline':
+      return 'Wytyczne 10.12';
     case 'topic':
       return 'Temat';
     case 'section':
@@ -45,6 +49,8 @@ function kindLabel(kind: SearchResultItem['kind']): string {
 
 function kindIcon(kind: SearchResultItem['kind']) {
   switch (kind) {
+    case 'guideline':
+      return ClipboardCheck;
     case 'topic':
       return BookOpen;
     case 'section':
@@ -158,8 +164,8 @@ onBeforeUnmount(() => {
           type="search"
           autofocus
           class="search-input"
-          placeholder="Wpisz pojęcie, np. elastyczność, DWL, monopol, PKB, deflator…"
-          aria-label="Szukaj w tematach, definicjach, wzorach i ćwiczeniach"
+          placeholder="Szukaj wytycznych 10.12, wzorów, pojęć (np. krzywa transformacji, Gossena, OT vs OE)…"
+          aria-label="Szukaj w wytycznych 10.12, tematach, definicjach, wzorach i ćwiczeniach"
           @input="activeIndex = 0"
           @keydown="onInputKeydown"
         />
@@ -167,8 +173,11 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="search-results" role="listbox" aria-label="Wyniki wyszukiwania">
+      <p v-if="!query.trim() && results.some((r) => r.kind === 'guideline')" class="quick-start-label">
+        Szybki start — 9 punktów wytycznych na kolokwium 10.12 i główne działy:
+      </p>
       <p v-if="results.length === 0" class="empty-state">
-        Brak wyników dla „{{ query }}”. Spróbuj krótszego hasła, np. <em>popyt</em>, <em>monopol</em> lub <em>PKB</em>.
+        Brak wyników dla „{{ query }}”. Spróbuj krótszego hasła, np. <em>popyt</em>, <em>transformacji</em> lub <em>monopol</em>.
       </p>
 
       <button
@@ -176,13 +185,13 @@ onBeforeUnmount(() => {
         :key="item.id"
         type="button"
         class="result-item"
-        :class="{ 'is-selected': idx === activeIndex }"
+        :class="{ 'is-selected': idx === activeIndex, 'is-guideline': item.kind === 'guideline' }"
         role="option"
         :aria-selected="idx === activeIndex"
         @mouseenter="activeIndex = idx"
         @click="selectItem(item)"
       >
-        <span class="result-icon" aria-hidden="true">
+        <span class="result-icon" :class="{ 'is-guideline': item.kind === 'guideline' }" aria-hidden="true">
           <component :is="kindIcon(item.kind)" :size="16" />
         </span>
         <span class="result-body">
@@ -190,7 +199,15 @@ onBeforeUnmount(() => {
             <strong class="result-title">{{ item.title }}</strong>
             <span
               class="badge"
-              :class="item.track === 'macro' ? 'badge-macro' : item.track === 'micro' ? 'badge-micro' : 'badge-neutral'"
+              :class="
+                item.kind === 'guideline'
+                  ? 'badge-trap'
+                  : item.track === 'macro'
+                    ? 'badge-macro'
+                    : item.track === 'micro'
+                      ? 'badge-micro'
+                      : 'badge-neutral'
+              "
             >
               {{ kindLabel(item.kind) }}
             </span>
@@ -310,6 +327,15 @@ onBeforeUnmount(() => {
   font-size: 0.92rem;
 }
 
+.quick-start-label {
+  margin: 0.2rem 0.6rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-trap);
+}
+
 .result-item {
   display: flex;
   align-items: flex-start;
@@ -341,6 +367,16 @@ onBeforeUnmount(() => {
   color: var(--ink-secondary);
   flex-shrink: 0;
   margin-block-start: 0.1rem;
+}
+
+.result-icon.is-guideline {
+  background: var(--color-trap-soft);
+  border-color: var(--color-trap-border);
+  color: var(--color-trap);
+}
+
+.result-top .badge {
+  flex-shrink: 0;
 }
 
 .result-body {

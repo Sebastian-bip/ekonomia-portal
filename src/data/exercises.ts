@@ -1075,4 +1075,480 @@ export const lectureExercises: LectureExercise[] = [
       'Nie używaj prostego mnożnika 1/(1 − ksk) = 5, gdy w zadaniu występują podatek t i import ksi — tutaj mnożnik spada z 5 aż do 1,67!',
     ],
   },
+
+  // =========================================================================
+  // DODATKOWE ZADANIA Z WYKŁADÓW (ZAKRES 10.12 — MIKROEKONOMIA)
+  // =========================================================================
+  {
+    id: 'ex-lecture-ppf-s37-s46',
+    numberLabel: 'Wykład 1 • Slajdy 37–39 i 46',
+    title: 'Krzywa transformacji (PPF): Chleb vs Maszyny, koszt alternatywny i warianty A–F',
+    sourceBadge: 'Wykład 1: zagadnienia wstępne (Slajdy 37–39, 46)',
+    track: 'micro',
+    category: 'popyt-i-podaz',
+    difficulty: 'podstawowe',
+    topicSlug: 'zagadnienia-wstepne-i-rynek',
+    originalStatement:
+      'Część A (Slajdy 37–39): Gospodarka wytwarza chleb (od 1400 do 0 tys. szt.) oraz maszyny (od 0 do 500 tys. szt.) zgodnie z tabelą możliwości produkcyjnych A–J. Oblicz rosnący koszt alternatywny produkcji 1 maszyny (wyrażony w bochenkach chleba) przy przechodzeniu między kolejnymi wariantami oraz wyjaśnij wklęsły kształt PPF. Część B (Slajd 46): Dla gospodarki dysponującej budżetem/zasobami 500 mld j.p. sklasyfikuj punkty A–F leżące na krzywej, pod krzywą i nad krzywą PPF.',
+    dataTable: {
+      caption: 'Krzywa transformacji PPF z wykładu (Slajdy 37–39): Chleb vs Maszyny (w tys. szt.)',
+      headers: ['Wariant', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'],
+      rows: [
+        ['Chleb (tys. szt.)', '1400', '1350', '1300', '1200', '1100', '960', '800', '600', '400', '0'],
+        ['Maszyny (tys. szt.)', '0', '100', '140', '200', '250', '300', '350', '400', '440', '500'],
+        ['Koszt alt. 1 maszyny (w chlebie)', '—', '0,50', '1,25', '1,67', '2,00', '2,80', '3,20', '4,00', '5,00', '6,67'],
+      ],
+      highlightFirstColumn: true,
+    },
+    intuition:
+      'Krzywa transformacji (PPF) pokazuje granicę tego, co gospodarka potrafi wytworzyć przy pełnym wykorzystaniu zasobów i danej technologii. Ponieważ piekarze nie są idealnymi inżynierami budowy maszyn (niedoskonała substytucyjność zasobów), każda kolejna partia maszyn wymaga rezygnacji z coraz większej ilości chleba — stąd wklęsły (wygięty na zewnątrz) kształt PPF.',
+    formulas: [
+      {
+        title: 'Krańcowy koszt alternatywny 1 maszyny (w jednostkach chleba)',
+        latex: 'KA_{\\text{maszyny}} = \\left|\\frac{\\Delta \\text{Chleb}}{\\Delta \\text{Maszyny}}\\right|',
+        plainReading: 'Liczba bochenków chleba, z których trzeba zrezygnować, aby wyprodukować jedną dodatkową maszynę.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Obliczenie kosztu alternatywnego w początkowych wariantach (A → B → C)',
+        explanation:
+          'Z A(1400, 0) do B(1350, 100) tracimy 50 tys. chleba za 100 tys. maszyn (0,50 chleba za maszynę). Z B(1350, 100) do C(1300, 140) tracimy 50 tys. chleba za 40 tys. maszyn (1,25 chleba za maszynę).',
+        latex: 'KA_{A\\to B} = \\frac{1400 - 1350}{100 - 0} = 0{,}50, \\qquad KA_{B\\to C} = \\frac{1350 - 1300}{140 - 100} = 1{,}25',
+        result: 'Koszt rośnie z 0,50 do 1,25 chleba/maszynę.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Obliczenie kosztu alternatywnego w końcowych wariantach (H → I → J)',
+        explanation:
+          'Przy dużej produkcji maszyn zasoby najlepiej nadające się do przemysłu są już zajęte — trzeba przenosić zasoby wyspecjalizowane w piekarnictwie, więc koszt gwałtownie rośnie.',
+        latex: 'KA_{H\\to I} = \\frac{600 - 400}{440 - 400} = 5{,}00, \\qquad KA_{I\\to J} = \\frac{400 - 0}{500 - 440} = \\frac{400}{60} \\approx 6{,}67',
+        result: 'Koszt wzrósł ponad 13-krotnie (z 0,50 do 6,67) — prawo rosnącego kosztu alternatywnego.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Klasyfikacja wariantów A–F względem krzywej PPF (Slajd 46, budżet 500 mld)',
+        explanation:
+          'Punkty leżące NA krzywej PPF oznaczają pełne i efektywne wykorzystanie zasobów (500 mld). Punkty POD krzywą są osiągalne, ale nieefektywne (część zasobów leży odłogiem — bezrobocie, niewykorzystane fabryki). Punkty NAD krzywą są w bieżącym okresie nierealne (wymagają wzrostu zasobów lub postępu technicznego, który przesunie PPF na zewnątrz).',
+        result: 'NA krzywej = efektywne; POD krzywą = nieefektywne; NAD krzywą = nierealne.',
+      },
+    ],
+    finalAnswer:
+      'Koszt alternatywny 1 maszyny rośnie od 0,50 chleba (A→B) aż do 6,67 chleba (I→J), co tłumaczy wklęsły kształt PPF (niedoskonała substytucyjność czynników produkcji). Na Slajdzie 46 warianty na krzywej są efektywne, pod krzywą nieefektywne, a nad krzywą nierealne bez wzrostu zasobów lub postępu technicznego.',
+    graph: {
+      type: 'ppf',
+      preset: 'bread-machines',
+      title: 'Krzywa transformacji PPF (Chleb vs Maszyny — Slajdy 37–39)',
+      caption: 'Klikaj kolejne punkty A–J na krzywej, aby zobaczyć rosnący koszt alternatywny, oraz punkty K (nieefektywny) i L (nierealny).',
+      interactive: true,
+    },
+    examTraps: [
+      'Gdyby czynniki produkcji były doskonałymi substytutami, koszt alternatywny byłby STAŁY, a PPF byłaby linią prostą (nie wklęsłą!).',
+      'Przejście z punktu POD krzywą (K) na krzywą PPF to poprawa wykorzystania istniejących zasobów, a NIE przesunięcie samej krzywej!',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-biznesplan-s48',
+    numberLabel: 'Wykład 1 • Slajd 48',
+    title: 'Rachunek ekonomiczny i 2 warianty zasady racjonalnego gospodarowania (Biznesplan)',
+    sourceBadge: 'Wykład 1: zagadnienia wstępne (Slajd 48)',
+    track: 'micro',
+    category: 'popyt-i-podaz',
+    difficulty: 'podstawowe',
+    topicSlug: 'zagadnienia-wstepne-i-rynek',
+    originalStatement:
+      'Zadanie z biznesplanem (Slajd 48): Przedsiębiorstwo rozważa 6 wariantów technologicznych A–F różniących się nakładami N (w tys. zł): A = 500, B = 500, C = 600, D = 710, E = 690, F = 820 oraz uzyskiwaną produkcją E (w tys. szt.): A = 400, B = 500, C = 500, D = 700, E = 700, F = 800. Oblicz wskaźnik efektywności E/N dla każdego wariantu i wskaż wariant optymalny: (1) gdy firma ma ograniczenie nakładów N ≤ 500 tys. zł, (2) gdy rynek wchłonie dokładnie E = 700 tys. szt.',
+    dataTable: {
+      caption: 'Zestawienie 6 wariantów biznesplanu ze Slajdu 48',
+      headers: ['Wariant', 'Nakład N (tys. zł)', 'Efekt E (tys. szt.)', 'Efektywność E/N (szt./zł)', 'Koszt jedn. N/E (zł/szt.)'],
+      rows: [
+        ['A', '500', '400', '0,80', '1,25'],
+        ['B (wybór przy N ≤ 500)', '500', '500', '1,00', '1,00'],
+        ['C', '600', '500', '0,83', '1,20'],
+        ['D', '710', '700', '0,99', '1,014'],
+        ['E (wybór przy E = 700)', '690', '700', '1,014 (max)', '0,986 (min)'],
+        ['F', '820', '800', '0,98', '1,025'],
+      ],
+      highlightFirstColumn: true,
+    },
+    intuition:
+      'Zasada racjonalnego gospodarowania ma dwa rozłączne warianty: albo masz sztywny budżet (dany nakład N) i maksymalizujesz produkcję E, albo masz sztywne zamówienie/popyt (dany efekt E) i minimalizujesz koszt N. Nigdy nie da się jednocześnie maksymalizować efektu i minimalizować nakładu!',
+    formulas: [
+      {
+        title: 'Kryteria rachunku ekonomicznego',
+        latex: '\\max\\left(\\frac{E}{N}\\right) \\qquad \\Longleftrightarrow \\qquad \\min\\left(\\frac{N}{E}\\right)',
+        plainReading: 'Im wyższy stosunek efektu do nakładu (E/N), tym niższy koszt jednostkowy (N/E) i wyższa efektywność wariantu.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Obliczenie wskaźników efektywności E/N dla wariantów A–F',
+        explanation: 'Dzielimy wielkość produkcji E przez poniesione nakłady N w każdym wariancie.',
+        latex: '\\frac{E_A}{N_A} = 0{,}80, \\; \\frac{E_B}{N_B} = 1{,}00, \\; \\frac{E_C}{N_C} \\approx 0{,}83, \\; \\frac{E_D}{N_D} \\approx 0{,}99, \\; \\frac{E_E}{N_E} \\approx 1{,}014, \\; \\frac{E_F}{N_F} \\approx 0{,}98',
+        result: 'Najwyższą ogólną efektywność ma wariant E (1,014 szt./zł).',
+      },
+      {
+        stepNumber: 2,
+        title: 'Wybór przy limicie nakładów N ≤ 500 tys. zł (maksymalizacja efektu)',
+        explanation:
+          'Warunek N ≤ 500 tys. zł spełniają wyłącznie warianty A i B. Stosujemy wariant maksymalizacji efektu przy danym nakładzie: B daje 500 tys. szt. wobec 400 tys. szt. w A.',
+        result: 'Wybieramy wariant B (500 tys. szt. za 500 tys. zł).',
+      },
+      {
+        stepNumber: 3,
+        title: 'Wybór przy popycie E = 700 tys. szt. (minimalizacja nakładu)',
+        explanation:
+          'Efekt dokładnie 700 tys. szt. zapewniają warianty D i E. Stosujemy wariant minimalizacji nakładu dla danego efektu: E wymaga 690 tys. zł wobec 710 tys. zł w D (oszczędność 20 tys. zł).',
+        result: 'Wybieramy wariant E (690 tys. zł za 700 tys. szt.).',
+      },
+    ],
+    finalAnswer:
+      'Przy limicie nakładów N ≤ 500 tys. zł optymalny jest wariant B (zasada maksymalizacji efektu: 500 tys. szt., E/N = 1,00). Przy popycie 700 tys. szt. optymalny jest wariant E (zasada minimalizacji nakładu: 690 tys. zł, E/N ≈ 1,014 — najwyższa efektywność w całej tabeli).',
+    examTraps: [
+      'Klasyczny błąd w pytaniu otwartym: pisanie „maksymalizować efekt przy jednoczesnej minimalizacji nakładów”. Zawsze jedna wielkość musi być DANA (ustalona)!',
+      'Wariant F daje największą produkcję (800 tys. szt.), ale ma niższą efektywność E/N = 0,98 niż warianty B, D i E.',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-arc-elasticity-s116-s132',
+    numberLabel: 'Wykład 1 • Slajdy 116 i 132',
+    title: 'Elastyczność cenowa metodą łukową (punktu środkowego) oraz elastyczność mieszana',
+    sourceBadge: 'Wykład 1: popyt i elastyczność (Slajdy 116, 132)',
+    track: 'micro',
+    category: 'elastycznosc',
+    difficulty: 'średnie',
+    topicSlug: 'popyt-podaz-i-elastycznosc',
+    originalStatement:
+      'Część A (Slajd 116): Na krzywej popytu leżą punkty A(p = 15, Q = 8) oraz B(p = 5, Q = 20). Porównaj wyniki elastyczności cenowej popytu obliczonej metodą początkową (od A do B oraz od B do A) z metodą łukową (uśrednioną / punktu środkowego). Część B (Slajd 132): Współczynnik mieszanej elastyczności cenowej popytu wynosi E_xy = 2. Jak zareaguje popyt na dobro X, jeśli cena dobra Y wzrośnie o 50%, oraz jaką relację tworzą dobra X i Y?',
+    intuition:
+      'Zwykły wzór procentowy (dzielenie przez wartość początkową) daje dwa zupełnie różne wyniki dla tego samego odcinka AB w zależności od kierunku ruchu! Metoda łukowa (punktu środkowego) dzieli przez średnią z obu punktów, dzięki czemu wynik (−6/7) jest identyczny w obie strony.',
+    formulas: [
+      {
+        title: 'Metoda łukowa (uśredniona) oraz elastyczność mieszana',
+        latex: 'E_p = \\frac{\\dfrac{Q_1 - Q_0}{(Q_1 + Q_0)/2}}{\\dfrac{p_1 - p_0}{(p_1 + p_0)/2}}, \\qquad E_{xy} = \\frac{\\%\\Delta Q_x}{\\%\\Delta p_y} \\implies \\%\\Delta Q_x = E_{xy} \\cdot \\%\\Delta p_y',
+        plainReading: 'W metodzie łukowej zmiany Q i p dzielimy przez ich średnie arytmetyczne; w elastyczności mieszanej znak (+/−) określa typ relacji między dobrami.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Metoda początkowa: ruch z A(15, 8) do B(5, 20) oraz z B do A',
+        explanation:
+          'W metodzie początkowej zmiana punktu startowego drastycznie zmienia mianownik, co daje raz popyt elastyczny (−2,25), a raz nieelastyczny (−0,30)!',
+        latex: 'E_{A\\to B} = \\frac{(20 - 8)/8}{(5 - 15)/15} = \\frac{1{,}5}{-2/3} = -2{,}25, \\qquad E_{B\\to A} = \\frac{(8 - 20)/20}{(15 - 5)/5} = \\frac{-0{,}6}{2} = -0{,}30',
+        result: 'Niespójność metody początkowej: −2,25 (A→B) vs −0,30 (B→A).',
+      },
+      {
+        stepNumber: 2,
+        title: 'Metoda łukowa (uśredniona / punktu środkowego) dla odcinka AB',
+        explanation:
+          'Średnia ilość to (8 + 20)/2 = 14, a średnia cena to (15 + 5)/2 = 10. Wynik jest identyczny niezależnie od kierunku ruchu.',
+        latex: 'E_{AB} = \\frac{(20 - 8)/14}{(5 - 15)/10} = \\frac{12/14}{-10/10} = -\\frac{6}{7} \\approx -0{,}86',
+        result: 'E_p = −6/7 ≈ −0,86 (|E_p| < 1 → popyt mało elastyczny w obie strony).',
+      },
+      {
+        stepNumber: 3,
+        title: 'Część B (Slajd 132): Elastyczność mieszana E_xy = 2 przy %Δp_y = +50%',
+        explanation:
+          'Ponieważ E_xy = +2 > 0, dobra X i Y są substytutami (drożeje Y, więc konsumenci przerzucają się na X). Mnożymy E_xy przez procentową zmianę ceny Y.',
+        latex: '\\%\\Delta Q_x = E_{xy} \\cdot \\%\\Delta p_y = 2 \\cdot (+50\\%) = +100\\%',
+        result: 'Popyt na dobro X wzrośnie o 100%; X i Y to dobra substytucyjne.',
+      },
+    ],
+    finalAnswer:
+      'Część A: metoda początkowa daje sprzeczne wyniki (−2,25 dla A→B i −0,30 dla B→A), natomiast metoda łukowa (uśredniona) daje spójne E_p = −6/7 ≈ −0,86 w obie strony (popyt nieelastyczny). Część B: przy E_xy = 2 i wzroście p_y o +50% popyt na X wzrośnie o +100%, a dobra X i Y są substytutami (E_xy > 0).',
+    examTraps: [
+      'W elastyczności cenowej własnej (E_p) porównujemy wartość bezwzględną |E_p| z 1, ale w elastyczności mieszanej (E_xy) i dochodowej (E_I) NIGDY nie gubimy znaku (+ oznacza substytuty, − komplementy)!',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-consumer-tu-mu-mrs-s12-s15',
+    numberLabel: 'Wykład 2 • Slajdy 12 i 15',
+    title: 'Użyteczność całkowita i krańcowa (I prawo Gossena) oraz ocena wymiany U(X, Y) = X·Y',
+    sourceBadge: 'Wykład 2: konsument.pptx (Slajdy 12, 15)',
+    track: 'micro',
+    category: 'konsument',
+    difficulty: 'podstawowe',
+    topicSlug: 'teoria-konsumenta',
+    originalStatement:
+      'Zadanie 1 (Slajd 12): Dla ilości dobra Qx = 0..8 dana jest użyteczność całkowita Użc = 0, 12, 20, 25, 28, 30, 31, 31, 29. Oblicz użyteczność krańcową Użk dla każdej kolejnej jednostki i wskaż punkt nasycenia (I prawo Gossena). Zadanie 2 (Slajd 15): Funkcja użyteczności konsumenta wynosi U(X, Y) = X · Y. Obecnie posiada on 40 jabłek (X) i 5 bananów (Y). Czy powinien przyjąć ofertę zamiany 25 jabłek na 15 bananów?',
+    dataTable: {
+      caption: 'Zadanie 1 ze Slajdu 12: Użyteczność całkowita (Użc / TU) i krańcowa (Użk / MU)',
+      headers: ['Qx', '0', '1', '2', '3', '4', '5', '6', '7 (nasycenie)', '8 (przesyt)'],
+      rows: [
+        ['Użc (TU)', '0', '12', '20', '25', '28', '30', '31', '31 (max)', '29'],
+        ['Użk (MU)', '—', '12', '8', '5', '3', '2', '1', '0', '−2'],
+      ],
+      highlightFirstColumn: true,
+    },
+    intuition:
+      'Pierwsze prawo Gossena mówi, że każda kolejna sztuka tego samego dobra daje coraz mniejszy przyrost zadowolenia (Użk maleje). W Zadaniu 2 nie zgadujemy na oko — po prostu podstawiamy stary i nowy koszyk do funkcji użyteczności U(X, Y) = X · Y i sprawdzamy, czy trafiamy na wyższą krzywą obojętności!',
+    formulas: [
+      {
+        title: 'Użyteczność krańcowa oraz funkcja użyteczności z Zadania 2',
+        latex: '\\text{Uż}_k = MU = \\frac{\\Delta \\text{Uż}_c}{\\Delta Q_x}, \\qquad U(X, Y) = X \\cdot Y',
+        plainReading: 'Użyteczność krańcowa to różnica między kolejnymi poziomami użyteczności całkowitej przy wzroście ilości o 1.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Zadanie 1 — obliczenie Użk (MU) z przyrostów Użc (TU)',
+        explanation:
+          'Odejmujemy poprzednią wartość Użc od bieżącej: 12−0 = 12, 20−12 = 8, 25−20 = 5, 28−25 = 3, 30−28 = 2, 31−30 = 1, 31−31 = 0, 29−31 = −2.',
+        result: 'Użk = 12, 8, 5, 3, 2, 1, 0, −2 (maleje zgodnie z I prawem Gossena).',
+      },
+      {
+        stepNumber: 2,
+        title: 'Zadanie 1 — punkt nasycenia i przesyt',
+        explanation:
+          'Dopóki Użk > 0 (Qx = 1..6), użyteczność całkowita rośnie coraz wolniej. Przy Qx = 7 zachodzi Użk = 0 i Użc osiąga maksimum (31 — punkt nasycenia). Ósma jednostka daje Użk = −2 < 0 i obniża Użc do 29.',
+        result: 'Maksimum Użc = 31 przy Użk = 0 (Qx = 7).',
+      },
+      {
+        stepNumber: 3,
+        title: 'Zadanie 2 — porównanie użyteczności przed i po wymianie',
+        explanation:
+          'Koszyk początkowy to (40, 5). Oddając 25 jabłek i dostając 15 bananów, konsument przechodzi do koszyka (40 − 25, 5 + 15) = (15, 20).',
+        latex: 'U(40, 5) = 40 \\cdot 5 = 200, \\qquad U(15, 20) = 15 \\cdot 20 = 300 > 200',
+        result: 'Wymiana podnosi użyteczność z 200 do 300 — jest korzystna!',
+      },
+    ],
+    finalAnswer:
+      'Zadanie 1: Użk wynosi kolejno 12, 8, 5, 3, 2, 1, 0, −2; maksimum Użc = 31 przypada w punkcie nasycenia (Użk = 0 przy Qx = 7). Zadanie 2: Wymiana jest korzystna, ponieważ przenosi konsumenta z poziomu użyteczności U = 200 na wyższą krzywą obojętności U = 300.',
+    examTraps: [
+      'Uważaj: spadająca, ale wciąż DODATNIA użyteczność krańcowa (np. 8 → 5 → 3) NIE oznacza spadku użyteczności całkowitej — TU nadal rośnie, tylko coraz wolniej!',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-budget-line-s22',
+    numberLabel: 'Wykład 2 • Slajd 22 (Zad. 3 i 4)',
+    title: 'Równanie i rysowanie linii ograniczenia budżetowego oraz przesunięcia i obroty',
+    sourceBadge: 'Wykład 2: konsument.pptx (Slajd 22)',
+    track: 'micro',
+    category: 'konsument',
+    difficulty: 'podstawowe',
+    topicSlug: 'teoria-konsumenta',
+    originalStatement:
+      'Zadanie 3: Dochód konsumenta wynosi Dk = 4000, ceny dóbr wynoszą cx = 20 oraz cy = 100. Zapisz równanie linii ograniczenia budżetowego i wyznacz punkty przecięcia z osiami. Zadanie 4: Dla Dk = 2000, cx = 2, cy = 4 określ wpływ na linię budżetu: (a) wzrostu dochodu Dk o 1000, (b) wzrostu ceny cx o 2, (c) jednoczesnego podwojenia Dk, cx i cy.',
+    intuition:
+      'Aby narysować linię budżetową, wystarczą dwa skrajne punkty: ile kupisz samego X (Dk/cx) oraz ile kupisz samego Y (Dk/cy). Zmiana dochodu przesuwa prostą równolegle, zmiana jednej ceny obraca ją wokół osi drugiego dobra, a podwojenie wszystkich cen i dochodu naraz nic nie zmienia!',
+    formulas: [
+      {
+        title: 'Równanie budżetu i punkty przecięcia z osiami',
+        latex: 'D_k = c_x Q_x + c_y Q_y \\implies Q_{x,\\max} = \\frac{D_k}{c_x}, \\quad Q_{y,\\max} = \\frac{D_k}{c_y}, \\quad \\text{nachylenie} = -\\frac{c_x}{c_y}',
+        plainReading: 'Przecięcie z osią X to cały dochód podzielony przez cenę X; przecięcie z osią Y to cały dochód podzielony przez cenę Y.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Zadanie 3 — równanie budżetu dla Dk = 4000, cx = 20, cy = 100',
+        explanation: 'Wstawiamy dane do równania Dk = cx·Qx + cy·Qy i wyznaczamy oba przecięcia z osiami.',
+        latex: '4000 = 20 Q_x + 100 Q_y \\implies Q_y = 40 - 0{,}2 Q_x, \\qquad (200, 0) \\text{ oraz } (0, 40)',
+        result: 'Przecięcia z osiami: Xmax = 200, Ymax = 40; nachylenie = −0,2.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Zadanie 4a — wpływ wzrostu dochodu Dk z 2000 do 3000 (cx = 2, cy = 4)',
+        explanation:
+          'Wyjściowe punkty to (1000, 0) i (0, 500). Przy Dk = 3000 rosną oba punkty przecięcia proporcjonalnie, a nachylenie −2/4 = −0,5 nie zmienia się.',
+        latex: 'Q_{x,\\max} = \\frac{3000}{2} = 1500, \\qquad Q_{y,\\max} = \\frac{3000}{4} = 750',
+        result: 'Równoległe przesunięcie linii budżetu na zewnątrz do (1500, 0) i (0, 750).',
+      },
+      {
+        stepNumber: 3,
+        title: 'Zadanie 4b i 4c — wzrost cx o 2 oraz podwojenie Dk, cx, cy naraz',
+        explanation:
+          'Gdy cx rośnie z 2 do 4, punkt na osi Y pozostaje nieruchomy (500), a punkt na osi X spada z 1000 do 500 (obrót do wewnątrz). Gdy Dk, cx i cy rosną dwukrotnie (4000, 4, 8), ułamki 4000/4 = 1000 i 4000/8 = 500 są identyczne!',
+        latex: '(b)\\; Q_{x,\\max} = \\frac{2000}{4} = 500, \\; Q_{y,\\max} = 500; \\qquad (c)\\; \\frac{4000}{4} = 1000, \\; \\frac{4000}{8} = 500',
+        result: '(b) obrót do wewnątrz wokół (0, 500); (c) brak jakichkolwiek zmian linii budżetu.',
+      },
+    ],
+    finalAnswer:
+      'Zad. 3: 4000 = 20Qx + 100Qy, przecięcia (200, 0) i (0, 40). Zad. 4: (a) przesunięcie równoległe na zewnątrz do (1500, 0) i (0, 750); (b) obrót do wewnątrz wokół (0, 500) do (500, 0); (c) linia budżetu pozostaje dokładnie bez zmian.',
+    graph: {
+      type: 'consumer',
+      preset: 'budget-drawing',
+      title: 'Rysowanie i przekształcenia linii ograniczenia budżetowego (Slajd 22)',
+      caption: 'Przetestuj przesunięcie równoległe (zmiana Dk), obrót (zmiana cx) oraz brak zmiany przy podwojeniu Dk, cx i cy.',
+      interactive: true,
+    },
+    examTraps: [
+      'Podpunkt 4c to ulubiona pułapka testowa: podwojenie dochodu i obu cen NIE przesuwa linii budżetu w prawo — realna siła nabywcza jest taka sama!',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-accounting-vs-economic-profit-s25',
+    numberLabel: 'Wykład 3 • Slajd 25',
+    title: 'Zysk księgowy vs zysk ekonomiczny i koszty alternatywne',
+    sourceBadge: 'Wykład 3: przedsiębiorstwo.pptx (Slajd 25)',
+    track: 'micro',
+    category: 'monopol-i-koszty',
+    difficulty: 'podstawowe',
+    topicSlug: 'przedsiebiorstwo-i-koszty',
+    originalStatement:
+      'Przedsiębiorstwo osiągnęło w roku przychód całkowity TR = 400 000 zł, ponosząc koszty księgowe (jawne) w wysokości 100 000 zł. Właściciel pracuje w firmie osobiście, rezygnując z etatu za 60 000 zł rocznie, oraz wykorzystuje własny lokal, który mógłby wynająć za 70 000 zł rocznie. Oblicz: (a) zysk księgowy, (b) koszty alternatywne, (c) koszty ekonomiczne oraz (d) zysk ekonomiczny.',
+    intuition:
+      'Księgowy liczy wyłącznie faktury i przelewy (koszty jawne). Ekonomista pyta dodatkowo: „ile właściciel zarobiłby na swojej pracy i lokalu, gdyby nie prowadził tej firmy?” — i dopiero po odjęciu tych kosztów alternatywnych ocenia, czy biznes naprawdę się opłaca.',
+    formulas: [
+      {
+        title: 'Zysk księgowy, koszty ekonomiczne i zysk ekonomiczny',
+        latex: '\\Pi_{\\text{ks}} = TR - K_{\\text{ks}}, \\qquad K_{\\text{ekon}} = K_{\\text{ks}} + K_{\\text{alt}}, \\qquad \\Pi_{\\text{ekon}} = TR - K_{\\text{ekon}}',
+        plainReading: 'Zysk ekonomiczny jest zawsze niższy od księgowego o wartość kosztów alternatywnych (utraconych korzyści właściciela).',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Obliczenie zysku księgowego',
+        explanation: 'Od przychodu całkowitego TR odejmujemy wyłącznie udokumentowane koszty księgowe.',
+        latex: '\\Pi_{\\text{ks}} = 400\\,000 - 100\\,000 = 300\\,000\\text{ zł}',
+        result: 'Zysk księgowy = 300 000 zł.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Zsumowanie kosztów alternatywnych i kosztów ekonomicznych',
+        explanation: 'Koszty alternatywne to utracona pensja (60 000 zł) plus utracony czynsz z wynajmu lokalu (70 000 zł).',
+        latex: 'K_{\\text{alt}} = 60\\,000 + 70\\,000 = 130\\,000\\text{ zł}, \\qquad K_{\\text{ekon}} = 100\\,000 + 130\\,000 = 230\\,000\\text{ zł}',
+        result: 'Koszty alternatywne = 130 000 zł; koszty ekonomiczne = 230 000 zł.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Obliczenie zysku ekonomicznego i interpretacja',
+        explanation: 'Odejmujemy pełne koszty ekonomiczne od przychodu TR.',
+        latex: '\\Pi_{\\text{ekon}} = 400\\,000 - 230\\,000 = 170\\,000\\text{ zł} > 0',
+        result: 'Zysk ekonomiczny = 170 000 zł (firma przynosi nadwyżkę ponad najlepszą alternatywę).',
+      },
+    ],
+    finalAnswer:
+      'Zysk księgowy = 300 000 zł; koszty alternatywne = 130 000 zł; koszty ekonomiczne = 230 000 zł; zysk ekonomiczny = 170 000 zł.',
+    examTraps: [
+      'Gdy zysk ekonomiczny = 0, firma NIE bankrutuje — osiąga tzw. zysk normalny (właściciel zarabia dokładnie tyle, ile wynoszą jego koszty alternatywne).',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-short-run-production-s30',
+    numberLabel: 'Wykład 3 • Slajdy 30–33',
+    title: 'Krótkookresowa tabela produkcji (Pc, Pp, Pk) i próg prawa malejących przychodów',
+    sourceBadge: 'Wykład 3: przedsiębiorstwo.pptx (Slajdy 30–33)',
+    track: 'micro',
+    category: 'monopol-i-koszty',
+    difficulty: 'średnie',
+    topicSlug: 'przedsiebiorstwo-i-koszty',
+    originalStatement:
+      'W krótkim okresie przy stałym kapitale przedsiębiorstwo zwiększa zatrudnienie Np od 0 do 8 pracowników, osiągając produkt całkowity Pc = 0, 5, 12, 21, 32, 40, 42, 42, 40. Oblicz produkt przeciętny Pp (AP) oraz produkt krańcowy Pk (MP) i wskaż na wykresie punkty charakterystyczne: a/A (próg prawa malejących przychodów), b (maksimum Pp) oraz C/c (maksimum Pc).',
+    dataTable: {
+      caption: 'Krótkookresowa funkcja produkcji ze Slajdów 30–33',
+      headers: ['Np (L)', '0', '1', '2', '3', '4 (pkt a/A)', '5 (pkt b)', '6', '7 (pkt C/c)', '8'],
+      rows: [
+        ['Pc (Q)', '0', '5', '12', '21', '32', '40', '42', '42 (max)', '40'],
+        ['Pp (AP = Pc/Np)', '—', '5', '6', '7', '8', '8 (max)', '7', '6', '5'],
+        ['Pk (MP = ΔPc/ΔNp)', '—', '5', '7', '9', '11 (max)', '8', '2', '0', '−2'],
+      ],
+      highlightFirstColumn: true,
+    },
+    intuition:
+      'Dopóki dokładamy pracowników do zbyt dużych maszyn, specjalizacja podnosi produkt krańcowy Pk (aż do Np = 4). Powyżej Np = 4 zaczyna brakować stanowisk i uruchamia się prawo malejących przychodów — Pk spada, przecina Pp w jego maksimum (Np = 5), zeruje się w maksimum Pc (Np = 7) i staje się ujemny (Np = 8).',
+    formulas: [
+      {
+        title: 'Produkt przeciętny (Pp / AP) i produkt krańcowy (Pk / MP)',
+        latex: 'P_p = AP = \\frac{P_c}{N_p}, \\qquad P_k = MP = \\frac{\\Delta P_c}{\\Delta N_p}',
+        plainReading: 'Produkt przeciętny to średnia na pracownika; produkt krańcowy to przyrost produkcji po zatrudnieniu kolejnej osoby.',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Obliczenie Pp (AP) i Pk (MP) dla Np = 1..8',
+        explanation: 'Dzielimy Pc przez Np (dla Pp) oraz liczymy przyrosty ΔPc (dla Pk).',
+        latex: 'P_p(4) = \\frac{32}{4} = 8, \\; P_p(5) = \\frac{40}{5} = 8; \\qquad P_k(4) = 32 - 21 = 11, \\; P_k(5) = 40 - 32 = 8',
+        result: 'Pp = 5, 6, 7, 8, 8, 7, 6, 5; Pk = 5, 7, 9, 11, 8, 2, 0, −2.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Wyznaczenie punktów a/A, b oraz C/c',
+        explanation:
+          'Punkt a/A (Np = 4): maksimum Pk = 11 — od tego miejsca działa prawo malejących przychodów. Punkt b (Np = 5): Pk = Pp = 8 (krzywa Pk przecina Pp od góry w jego maksimum). Punkt C/c (Np = 7): Pk = 0, a Pc osiąga maksimum = 42.',
+        result: 'a/A: Np = 4 (max Pk = 11); b: Np = 5 (Pk = Pp = 8); C/c: Np = 7 (Pk = 0, max Pc = 42).',
+      },
+    ],
+    finalAnswer:
+      'Prawo malejących przychodów zaczyna działać powyżej Np = 4 (punkt a/A, max Pk = 11). W punkcie b (Np = 5) Pk = Pp = 8 (maksimum Pp), a w punkcie C/c (Np = 7) Pk = 0 i produkcja całkowita osiąga maksimum Pc = 42.',
+    graph: {
+      type: 'production',
+      preset: 'short-run',
+      title: 'Krótkookresowa produkcja: krzywe Pc (TP), Pp (AP) i Pk (MP)',
+      caption: 'Zwróć uwagę na trzy kluczowe punkty pionowe: a/A (Np = 4), b (Np = 5) oraz C/c (Np = 7).',
+      interactive: true,
+    },
+    examTraps: [
+      'Prawo malejących przychodów działa WYŁĄCZNIE w krótkim okresie (gdy co najmniej jeden czynnik jest stały) — w długim okresie nie działa!',
+    ],
+  },
+
+  {
+    id: 'ex-lecture-monopoly-vs-kd-s78-s81',
+    numberLabel: 'Wykład 3 • Slajdy 78–81',
+    title: 'Wyznaczanie OE monopolu vs konkurencji doskonałej (wykresowe i algebraiczne)',
+    sourceBadge: 'Wykład 3: przedsiębiorstwo.pptx (Slajdy 78–81)',
+    track: 'micro',
+    category: 'monopol-i-koszty',
+    difficulty: 'kolokwium',
+    topicSlug: 'struktury-rynku-i-monopol',
+    originalStatement:
+      'Część A (Slajd 79 — porównanie wykresowe): Porównaj równowagę konkurencji doskonałej (Qkd = 50, pkd = 12 zł) z równowagą monopolu (Qm = 25, pm = 15 zł) na tym samym rynku. Część B (Slajd 80 — zadanie rachunkowe): Monopolista ma funkcję kosztu całkowitego Kc = 10Q + Q² oraz utargu całkowitego Uc = 130Q − 0,5Q². Wyznacz wielkość produkcji Qm oraz cenę monopolową pm maksymalizujące zysk.',
+    intuition:
+      'W konkurencji doskonałej równowaga wypada tam, gdzie p = MC (większa produkcja, niższa cena). Monopolista ogranicza produkcję do przecięcia MR = MC (Uk = Kk), a następnie odczytuje wyższą cenę monopolową z krzywej popytu p = Uc / Q.',
+    formulas: [
+      {
+        title: 'Warunek OE monopolu (Uk = Kk) i wyznaczenie ceny p = Uc / Q',
+        latex: 'K_k = (K_c)\' = 10 + 2Q, \\qquad U_k = (U_c)\' = 130 - Q, \\qquad U_k = K_k \\implies Q_m, \\qquad p_m = \\frac{U_c}{Q}',
+        plainReading: 'Pochodna kosztu całkowitego daje koszt krańcowy, pochodna utargu daje utarg krańcowy, a iloraz Uc/Q daje funkcję popytu (ceny).',
+      },
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Część A (Slajd 79) — porównanie KD vs Monopol',
+        explanation:
+          'Przejście z konkurencji doskonałej (p = MC: Qkd = 50, pkd = 12 zł) do monopolu (MR = MC: Qm = 25, pm = 15 zł) oznacza ograniczenie produkcji o połowę (−25 szt.) oraz podniesienie ceny o +3 zł (+25%), co generuje społeczną stratę dobrobytu (DWL).',
+        result: 'Qm = 25 < Qkd = 50 oraz pm = 15 zł > pkd = 12 zł.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Część B (Slajd 80) — pochodne Kk i Uk oraz warunek Uk = Kk',
+        explanation: 'Różniczkujemy Kc = 10Q + Q² oraz Uc = 130Q − 0,5Q² względem Q i przyrównujemy Uk = Kk.',
+        latex: 'K_k = 10 + 2Q, \\quad U_k = 130 - Q \\implies 130 - Q = 10 + 2Q \\implies 3Q = 120 \\implies Q_m = 40',
+        result: 'Qm = 40 jednostek.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Część B — wyznaczenie ceny monopolowej pm i zysku Π',
+        explanation: 'Cenę odczytujemy z krzywej popytu p = Uc / Q = 130 − 0,5Q (a NIE z Uk!).',
+        latex: 'p_m = 130 - 0{,}5 \\cdot 40 = 110, \\qquad \\Pi = U_c(40) - K_c(40) = 4400 - 2000 = 2400',
+        result: 'pm = 110 j.p., zysk Π = 2400 j.p.',
+      },
+    ],
+    finalAnswer:
+      'Część A (Slajd 79): monopol tnie produkcję z Qkd = 50 do Qm = 25 i podnosi cenę z pkd = 12 zł do pm = 15 zł. Część B (Slajd 80): monopolista ustala Qm = 40 oraz cenę pm = 110 (zysk Π = 2400).',
+    graph: {
+      type: 'market-structures-compare',
+      preset: 'kd-vs-monopol',
+      title: 'Porównanie konkurencji doskonałej i monopolu (Slajd 79)',
+      caption: 'Zobacz, jak monopol ogranicza ilość z Qkd do Qm i podnosi cenę z pkd do pm, tworząc trójkąt DWL.',
+      interactive: true,
+    },
+    examTraps: [
+      'Najczęstszy błąd w zadaniu ze Slajdu 80: podstawienie Q = 40 do wzoru na Uk (130 − 40 = 90) zamiast do wzoru na cenę p = Uc/Q (130 − 0,5·40 = 110)!',
+    ],
+  },
 ];

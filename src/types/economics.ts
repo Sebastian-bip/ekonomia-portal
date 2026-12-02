@@ -37,7 +37,11 @@ export type GraphType =
   | 'monopoly'
   | 'consumer'
   | 'cost-curves'
-  | 'gdp-chart';
+  | 'gdp-chart'
+  | 'ppf'
+  | 'demand-special'
+  | 'production'
+  | 'market-structures-compare';
 
 export interface GraphEmbed {
   type: GraphType;
@@ -45,10 +49,14 @@ export interface GraphEmbed {
    * Preset identifier understood by the target graph component:
    * - supply-demand: 'sandbox' | 'roz3a-q20' | 'cigars-q3' | 'oranges-q4' | 'football-q5' | 'chocolate-q6' | 'good-a-equilibrium' | 'price-controls'
    * - elasticity-compare: 'riviera-vs-cars' | 'tax-incidence' | 'demand-elasticity'
-   * - monopoly: 'q180-dwl' | 'standard' | 'monopoly-vs-competition'
-   * - consumer: 'interactive' | 'income-shift' | 'price-rotation'
-   * - cost-curves: 'interactive' | 'shutdown-point'
+   * - monopoly: 'q180-dwl' | 'standard' | 'monopoly-vs-competition' | 'kd-vs-monopol-oe-ot'
+   * - consumer: 'interactive' | 'income-shift' | 'price-rotation' | 'budget-drawing'
+   * - cost-curves: 'interactive' | 'shutdown-point' | 'ot-vs-oe'
    * - gdp-chart: 'both' | 'nominal-vs-real' | 'gdp-components'
+   * - ppf: 'bread-machines' | 'shifts' | 'linear-vs-concave'
+   * - demand-special: 'atypical' | 'bandwagon-snob' | 'engel'
+   * - production: 'short-run'
+   * - market-structures-compare: 'kd-vs-monopol'
    */
   preset?: string;
   title?: string;
@@ -147,11 +155,15 @@ export interface ExamFormatTip {
   points?: string[];
 }
 
+export type GuidelineNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
 export interface ExamAbcdQuestion {
   id: string;
   track: Track;
   topicSlug?: string;
   sourceNote?: string;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
   question: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
@@ -163,6 +175,8 @@ export interface ExamSentenceCompletion {
   id: string;
   track: Track;
   topicSlug?: string;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
   promptBefore: string;
   blankAnswer: string;
   promptAfter?: string;
@@ -174,6 +188,8 @@ export interface ExamFlashcard {
   id: string;
   track: Track;
   topicSlug?: string;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
   term: string;
   category: string;
   definition: string;
@@ -185,6 +201,8 @@ export interface ExamCalculationProblem {
   id: string;
   track: Track;
   topicSlug?: string;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
   title: string;
   difficulty: ExerciseDifficulty;
   statement: string;
@@ -192,6 +210,32 @@ export interface ExamCalculationProblem {
   hint: string;
   steps: ExerciseStep[];
   finalAnswer: string;
+}
+
+export interface ExamOpenQuestion {
+  id: string;
+  guidelineNumber: GuidelineNumber;
+  track: Track;
+  topicSlug: string;
+  question: string;
+  hint?: string;
+  checkpoints: string[];
+  modelAnswer: string;
+  formulaLatex?: string;
+  examTrap?: string;
+}
+
+export interface BareFormulaTrainerItem {
+  id: string;
+  guidelineNumber: GuidelineNumber;
+  category: string;
+  bareLatex: string;
+  alternativeBareLatex?: string;
+  formulaName: string;
+  promptQuestion: string;
+  symbols: FormulaSymbol[];
+  thresholdsOrInterpretation?: string[];
+  examTrap?: string;
 }
 
 export interface ExamData {
@@ -206,6 +250,51 @@ export interface ExamData {
   sentenceCompletions: ExamSentenceCompletion[];
   flashcards: ExamFlashcard[];
   calculationProblems: ExamCalculationProblem[];
+  openQuestions1012: ExamOpenQuestion[];
+}
+
+export interface GuidelineSubQuestion {
+  id: string;
+  question: string;
+  answer: string;
+  bullets?: string[];
+}
+
+export interface GuidelinePoint {
+  id: string;
+  number: GuidelineNumber;
+  shortTitle: string;
+  title: string;
+  officialVerbatim: string;
+  sourceSlides: string;
+  estimatedMinutes: number;
+  subQuestions: GuidelineSubQuestion[];
+  openAnswerModel: {
+    prompt: string;
+    answer: string;
+    keyCheckpoints: string[];
+  };
+  formulas?: FormulaBlock[];
+  comparisonTable?: ComparisonTable;
+  graphs?: GraphEmbed[];
+  examTraps: string[];
+  relatedTopicSlug: string;
+  relatedSectionId?: string;
+  relatedExerciseIds: string[];
+}
+
+export interface Exam1012BannerData {
+  examDate: string;
+  title: string;
+  subtitle: string;
+  officialIntro: string;
+  rules: Array<{
+    id: string;
+    badge: string;
+    title: string;
+    description: string;
+    emphasis: 'critical' | 'info';
+  }>;
 }
 
 export interface GlossaryEntry {
@@ -219,6 +308,8 @@ export interface GlossaryEntry {
   example?: string;
   formulaLatex?: string;
   isExamKey?: boolean;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
 }
 
 export interface FormulaReferenceEntry {
@@ -232,11 +323,13 @@ export interface FormulaReferenceEntry {
   symbols: FormulaSymbol[];
   whenToUse: string;
   examTrap?: string;
+  is1012Scope?: boolean;
+  guidelineNumber?: GuidelineNumber;
 }
 
 export interface SearchResultItem {
   id: string;
-  kind: 'topic' | 'section' | 'glossary' | 'formula' | 'exercise';
+  kind: 'guideline' | 'topic' | 'section' | 'glossary' | 'formula' | 'exercise';
   title: string;
   subtitle: string;
   track?: Track;

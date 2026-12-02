@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '@/views/HomeView.vue';
+import Guidelines1012View from '@/views/Guidelines1012View.vue';
 import TopicView from '@/views/TopicView.vue';
 import ExercisesView from '@/views/ExercisesView.vue';
 import ExamView from '@/views/ExamView.vue';
@@ -13,6 +14,12 @@ const router = createRouter({
       name: 'home',
       component: HomeView,
       meta: { title: 'Plan nauki — Ekonomia' },
+    },
+    {
+      path: '/kolokwium-10-12',
+      name: 'guidelines-10-12',
+      component: Guidelines1012View,
+      meta: { title: 'Kolokwium 10.12 — Wytyczne wykładowczyni — Ekonomia' },
     },
     {
       path: '/temat/:slug',
@@ -46,7 +53,8 @@ const router = createRouter({
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition;
     if (to.hash) {
-      return { el: to.hash, top: 84, behavior: 'smooth' };
+      const offsetTop = to.name === 'guidelines-10-12' ? 148 : 84;
+      return { el: to.hash, top: offsetTop, behavior: 'smooth' };
     }
     return { top: 0 };
   },

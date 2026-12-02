@@ -2,7 +2,8 @@ import { microTopics } from './topics-micro';
 import { macroTopics } from './topics-macro';
 import { lectureExercises } from './exercises';
 import { examData } from './exam';
-import { glossaryEntries, formulaEntries } from './glossary';
+import { glossaryEntries, formulaEntries, bareFormulaTrainerItems } from './glossary';
+import { guidelines1012, exam1012Banner } from './guidelines-10-12';
 import type { SearchResultItem, Topic } from '@/types/economics';
 
 export {
@@ -12,6 +13,9 @@ export {
   examData,
   glossaryEntries,
   formulaEntries,
+  bareFormulaTrainerItems,
+  guidelines1012,
+  exam1012Banner,
 };
 
 export const allTopics: Topic[] = [...microTopics, ...macroTopics].sort(
@@ -33,6 +37,26 @@ export function getAdjacentTopics(slug: string): { prev: Topic | null; next: Top
 
 export function buildSearchIndex(): SearchResultItem[] {
   const items: SearchResultItem[] = [];
+
+  for (const g of guidelines1012) {
+    items.push({
+      id: `guideline-${g.id}`,
+      kind: 'guideline',
+      title: `Pkt ${g.number} (10.12): ${g.title}`,
+      subtitle: `Wytyczne wykładowczyni na 10.12 • ${g.officialVerbatim}`,
+      track: 'micro',
+      to: `/kolokwium-10-12#${g.id}`,
+      keywords: [
+        `kolokwium 10.12 wytyczne punkt ${g.number}`,
+        g.shortTitle,
+        g.title,
+        g.officialVerbatim,
+        g.openAnswerModel.answer,
+        ...g.subQuestions.map((sq) => `${sq.question} ${sq.answer} ${(sq.bullets ?? []).join(' ')}`),
+        ...g.examTraps,
+      ].join(' '),
+    });
+  }
 
   for (const topic of allTopics) {
     items.push({

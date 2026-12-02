@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import katex from 'katex';
-import { Check, Copy } from 'lucide-vue-next';
+import { Check, Copy, Eye, EyeOff } from 'lucide-vue-next';
 import type { FormulaSymbol } from '@/types/economics';
 
 const props = withDefaults(
@@ -13,14 +13,36 @@ const props = withDefaults(
     symbols?: FormulaSymbol[];
     note?: string;
     showCopy?: boolean;
+    bareMode?: boolean;
+    allowLocalBareToggle?: boolean;
   }>(),
   {
     display: true,
     showCopy: true,
+    bareMode: false,
+    allowLocalBareToggle: false,
   },
 );
 
 const copied = ref(false);
+const localBareOverride = ref<boolean | null>(null);
+const peekRevealed = ref(false);
+
+watch(
+  () => props.bareMode,
+  () => {
+    localBareOverride.value = null;
+    peekRevealed.value = false;
+  },
+);
+
+const isBareActive = computed(() => localBareOverride.value ?? props.bareMode);
+const showLegendDetails = computed(() => !isBareActive.value || peekRevealed.value);
+
+function toggleLocalBare(): void {
+  localBareOverride.value = !isBareActive.value;
+  peekRevealed.value = false;
+}
 
 const renderedHtml = computed(() => {
   try {
@@ -63,37 +85,71 @@ async function copyLatex(): Promise<void> {
 <template>
   <span v-if="!display" class="math-inline" v-html="renderedHtml" />
 
-  <div v-else class="formula-card">
-    <div v-if="title || showCopy" class="formula-header">
-      <span v-if="title" class="formula-title">{{ title }}</span>
+  <div v-else class="formula-card" :class="{ 'is-bare-sheet': isBareActive && !peekRevealed }">
+    <div v-if="title || showCopy || allowLocalBareToggle || isBareActive" class="formula-header">
+      <span v-if="isBareActive && !peekRevealed" class="formula-title formula-sheet-badge">
+        Arkusz 10.12 — wzór bez opisu symboli
+      </span>
+      <span v-else-if="title" class="formula-title">{{ title }}</span>
       <span v-else class="formula-title formula-title-muted">Wzór</span>
-      <button
-        v-if="showCopy"
-        type="button"
-        class="copy-btn"
-        :aria-label="copied ? 'Skopiowano wzór' : 'Kopiuj wzór LaTeX'"
-        @click="copyLatex"
-      >
-        <Check v-if="copied" :size="14" aria-hidden="true" />
-        <Copy v-else :size="14" aria-hidden="true" />
-        <span>{{ copied ? 'Skopiowano' : 'Kopiuj wzór' }}</span>
-      </button>
+
+      <div class="formula-actions">
+        <button
+          v-if="isBareActive && ((symbols && symbols.length > 0) || plainReading || title)"
+          type="button"
+          class="copy-btn peek-btn"
+          :aria-pressed="peekRevealed"
+          @click="peekRevealed = !peekRevealed"
+        >
+          <EyeOff v-if="peekRevealed" :size="14" aria-hidden="true" />
+          <Eye v-else :size="14" aria-hidden="true" />
+          <span>{{ peekRevealed ? 'Ukryj opis symboli' : 'Sprawdź symbole' }}</span>
+        </button>
+
+        <button
+          v-else-if="allowLocalBareToggle && ((symbols && symbols.length > 0) || plainReading)"
+          type="button"
+          class="copy-btn"
+          :aria-pressed="isBareActive"
+          @click="toggleLocalBare"
+        >
+          <EyeOff :size="14" aria-hidden="true" />
+          <span>Bez legendy (10.12)</span>
+        </button>
+
+        <button
+          v-if="showCopy"
+          type="button"
+          class="copy-btn"
+          :aria-label="copied ? 'Skopiowano wzór' : 'Kopiuj wzór LaTeX'"
+          @click="copyLatex"
+        >
+          <Check v-if="copied" :size="14" aria-hidden="true" />
+          <Copy v-else :size="14" aria-hidden="true" />
+          <span>{{ copied ? 'Skopiowano' : 'Kopiuj wzór' }}</span>
+        </button>
+      </div>
     </div>
 
     <div class="formula-math" tabindex="0" aria-label="Wzór matematyczny" v-html="renderedHtml" />
 
-    <p v-if="plainReading" class="formula-reading">
-      <strong>Jak to czytać:</strong> {{ plainReading }}
+    <template v-if="showLegendDetails">
+      <p v-if="plainReading" class="formula-reading">
+        <strong>Jak to czytać:</strong> {{ plainReading }}
+      </p>
+
+      <dl v-if="symbols && symbols.length > 0" class="symbol-legend">
+        <div v-for="(item, idx) in symbols" :key="idx" class="symbol-row">
+          <dt class="symbol-term" v-html="renderInlineSymbol(item.symbol)" />
+          <dd class="symbol-def">— {{ item.meaning }}</dd>
+        </div>
+      </dl>
+
+      <p v-if="note" class="formula-note">{{ note }}</p>
+    </template>
+    <p v-else class="bare-hint">
+      Na kolokwium 10.12 dostaniesz sam wzór bez rozpisywania symboli — nazwij każdy symbol w pamięci i kliknij „Sprawdź symbole”.
     </p>
-
-    <dl v-if="symbols && symbols.length > 0" class="symbol-legend">
-      <div v-for="(item, idx) in symbols" :key="idx" class="symbol-row">
-        <dt class="symbol-term" v-html="renderInlineSymbol(item.symbol)" />
-        <dd class="symbol-def">— {{ item.meaning }}</dd>
-      </div>
-    </dl>
-
-    <p v-if="note" class="formula-note">{{ note }}</p>
   </div>
 </template>
 
@@ -113,12 +169,44 @@ async function copyLatex(): Promise<void> {
   box-shadow: var(--shadow-sm);
 }
 
+.formula-card.is-bare-sheet {
+  border-inline-start-color: var(--color-trap);
+}
+
 .formula-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
   margin-block-end: 0.65rem;
+}
+
+.formula-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.formula-sheet-badge {
+  color: var(--color-trap);
+  font-size: 0.8rem;
+}
+
+.peek-btn {
+  border-color: var(--color-trap-border);
+  background: var(--color-trap-soft);
+  color: var(--color-trap);
+  font-weight: 600;
+}
+
+.bare-hint {
+  margin: 0.5rem 0 0;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px dashed var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
 .formula-title {

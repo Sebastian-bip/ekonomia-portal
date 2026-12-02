@@ -6,6 +6,10 @@ import MonopolyGraph from '@/components/graphs/MonopolyGraph.vue';
 import ConsumerGraph from '@/components/graphs/ConsumerGraph.vue';
 import CostCurvesGraph from '@/components/graphs/CostCurvesGraph.vue';
 import GdpChart from '@/components/graphs/GdpChart.vue';
+import PpfGraph from '@/components/graphs/PpfGraph.vue';
+import DemandSpecialGraph from '@/components/graphs/DemandSpecialGraph.vue';
+import ProductionGraph from '@/components/graphs/ProductionGraph.vue';
+import MarketStructuresCompareGraph from '@/components/graphs/MarketStructuresCompareGraph.vue';
 
 defineProps<{
   graph: GraphEmbed;
@@ -43,6 +47,34 @@ defineProps<{
   />
   <CostCurvesGraph
     v-else-if="graph.type === 'cost-curves'"
+    :preset="graph.preset"
+    :title="graph.title"
+    :caption="graph.caption"
+    :interactive="graph.interactive ?? true"
+  />
+  <PpfGraph
+    v-else-if="graph.type === 'ppf'"
+    :preset="graph.preset"
+    :title="graph.title"
+    :caption="graph.caption"
+    :interactive="graph.interactive ?? true"
+  />
+  <DemandSpecialGraph
+    v-else-if="graph.type === 'demand-special'"
+    :preset="graph.preset"
+    :title="graph.title"
+    :caption="graph.caption"
+    :interactive="graph.interactive ?? true"
+  />
+  <ProductionGraph
+    v-else-if="graph.type === 'production'"
+    :preset="graph.preset"
+    :title="graph.title"
+    :caption="graph.caption"
+    :interactive="graph.interactive ?? true"
+  />
+  <MarketStructuresCompareGraph
+    v-else-if="graph.type === 'market-structures-compare'"
     :preset="graph.preset"
     :title="graph.title"
     :caption="graph.caption"

@@ -71,6 +71,19 @@ const xOf = (q: number) => PAD.l + (q / qMax) * plotW;
 const yOf = (p: number) => PAD.t + plotH - (p / pMax) * plotH;
 
 const qTicks = [0, 50, 100, 150, 200, 250, 300];
+
+// ATC for OT preset: ATC = c0 + 0.05Q + 720/Q, min at Q = 120 where MC = ATC
+const otQ = 120;
+const atcFn = (q: number) => mcShift.value + 0.05 * q + 720 / q;
+const atcPath = computed(() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 80; i++) {
+    const q = 25 + (i / 80) * 275;
+    const v = atcFn(q);
+    if (v >= 0 && v <= pMax) pts.push(`${pts.length ? 'L' : 'M'} ${xOf(q).toFixed(1)} ${yOf(v).toFixed(1)}`);
+  }
+  return pts.join(' ');
+});
 const pTicks = [0, 5, 10, 15, 20, 25, 30];
 
 const mcLineEnd = computed(() => {
@@ -274,6 +287,14 @@ const mcLineEnd = computed(() => {
         <text :x="xOf(model.qEff) + 8" :y="yOf(model.pEff) + 4" font-size="11.5" font-weight="700" fill="var(--color-macro)">
           Efektywne (Q177): Q={{ model.qEff.toFixed(0) }}, P=${{ model.pEff.toFixed(0) }}
         </text>
+        <g v-if="preset === 'kd-vs-monopol-oe-ot'">
+          <path :d="atcPath" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" />
+          <text :x="xOf(255)" :y="yOf(atcFn(255)) - 6" font-size="11.5" font-weight="700" fill="var(--ink-muted)">ATC (Kp)</text>
+          <circle :cx="xOf(otQ)" :cy="yOf(atcFn(otQ))" r="6" fill="var(--color-trap)" stroke="var(--bg-surface)" stroke-width="1.8" />
+          <text :x="xOf(otQ) - 6" :y="yOf(atcFn(otQ)) + 18" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--color-trap)">OT (min ATC, Q=120)</text>
+          <text :x="xOf(model.qMon) - 8" :y="yOf(model.pMon) - 8" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink-primary)">OE monopolu</text>
+          <text :x="xOf(model.qEff) + 8" :y="yOf(model.pEff) + 18" font-size="11" font-weight="700" fill="var(--color-macro)">OE konkurencji (p = MC)</text>
+        </g>
       </svg>
     </div>
 

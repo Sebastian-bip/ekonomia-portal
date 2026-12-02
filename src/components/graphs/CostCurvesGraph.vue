@@ -164,10 +164,10 @@ const pTicks = [0, 10, 20, 30, 40];
         <path :d="mcPath" fill="none" stroke="var(--color-rose)" stroke-width="3" />
 
         <!-- Curve Labels -->
-        <text :x="xOf(11.3)" :y="yOf(afcFn(11.3)) - 5" font-size="11" font-weight="600" fill="var(--ink-muted)">AFC</text>
-        <text :x="xOf(11.2)" :y="yOf(avcFn(11.2)) + 14" font-size="11.5" font-weight="700" fill="var(--color-tip)">AVC</text>
-        <text :x="xOf(11.2)" :y="yOf(atcFn(11.2)) - 6" font-size="12" font-weight="700" fill="var(--color-micro)">ATC</text>
-        <text :x="xOf(10.6)" :y="yOf(mcFn(10.6)) - 6" font-size="12.5" font-weight="700" fill="var(--color-rose)">MC</text>
+        <text :x="xOf(11.3)" :y="yOf(afcFn(11.3)) - 5" font-size="11" font-weight="600" fill="var(--ink-muted)">AFC (Kps)</text>
+        <text :x="xOf(11.2)" :y="yOf(avcFn(11.2)) + 14" font-size="11.5" font-weight="700" fill="var(--color-tip)">AVC (Kpz)</text>
+        <text :x="xOf(11.2)" :y="yOf(atcFn(11.2)) - 6" font-size="12" font-weight="700" fill="var(--color-micro)">ATC (Kp)</text>
+        <text :x="xOf(10.6)" :y="yOf(mcFn(10.6)) - 6" font-size="12.5" font-weight="700" fill="var(--color-rose)">MC (Kk)</text>
 
         <!-- Market price horizontal line P = MR -->
         <line
@@ -185,15 +185,17 @@ const pTicks = [0, 10, 20, 30, 40];
 
         <!-- Critical points: Shutdown (6, 11) and Break-even (8, 20) -->
         <circle :cx="xOf(6)" :cy="yOf(11)" r="5" fill="var(--color-tip)" stroke="var(--bg-surface)" stroke-width="1.6" />
-        <text :x="xOf(6) + 7" :y="yOf(11) + 15" font-size="10.5" font-weight="700" fill="var(--color-tip)">Punkt zamknięcia (6, 11)</text>
+        <text :x="xOf(6) + 7" :y="yOf(11) + 15" font-size="10.5" font-weight="700" fill="var(--color-tip)">cz = min AVC = 11 (Q=6)</text>
+        <line :x1="PAD.l" :y1="yOf(11)" :x2="xOf(6)" :y2="yOf(11)" stroke="var(--color-tip)" stroke-dasharray="2 3" />
 
         <circle :cx="xOf(8)" :cy="yOf(20)" r="5.5" fill="var(--color-micro)" stroke="var(--bg-surface)" stroke-width="1.6" />
-        <text :x="xOf(8) + 8" :y="yOf(20) + 4" font-size="10.5" font-weight="700" fill="var(--color-micro)">Próg rentowności (8, 20)</text>
+        <text :x="xOf(8) + 8" :y="yOf(20) + 4" font-size="10.5" font-weight="700" fill="var(--color-micro)">OT: min ATC (MC = ATC), Q=8</text>
 
         <!-- Active optimal Q marker -->
         <g v-if="firmDecision.q > 0">
           <line :x1="xOf(firmDecision.q)" :y1="yOf(marketPrice)" :x2="xOf(firmDecision.q)" :y2="PAD.t + plotH" stroke="var(--ink-primary)" stroke-dasharray="3 3" />
           <circle :cx="xOf(firmDecision.q)" :cy="yOf(marketPrice)" r="6" fill="var(--ink-primary)" stroke="var(--bg-surface)" stroke-width="2" />
+          <text :x="xOf(firmDecision.q) + 9" :y="yOf(marketPrice) - 9" font-size="11" font-weight="700" fill="var(--ink-primary)">OE: MC = MR = p</text>
         </g>
       </svg>
     </div>

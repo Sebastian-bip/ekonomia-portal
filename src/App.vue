@@ -13,10 +13,11 @@ import {
   Moon,
   Search,
   Sun,
+  Target,
   Type,
   X,
 } from 'lucide-vue-next';
-import { allTopics, macroTopics, microTopics } from '@/data';
+import { allTopics, guidelines1012, macroTopics, microTopics } from '@/data';
 import { useStudyState } from '@/composables/useStudyState';
 import SearchDialog from '@/components/SearchDialog.vue';
 
@@ -24,6 +25,7 @@ const route = useRoute();
 const {
   fontScale,
   completedTopics,
+  completedGuidelines,
   toggleColorScheme,
   toggleFontScale,
   isTopicCompleted,
@@ -31,6 +33,19 @@ const {
 } = useStudyState();
 
 const mobileMenuOpen = ref(false);
+
+const totalGuidelinesCount = computed(() => guidelines1012.length || 9);
+const completedGuidelinesCount = computed(() => {
+  if (guidelines1012.length > 0) {
+    return guidelines1012.filter((g) => completedGuidelines.value.includes(g.id)).length;
+  }
+  return Math.min(completedGuidelines.value.length, 9);
+});
+const guidelinesProgressPercent = computed(() =>
+  totalGuidelinesCount.value === 0
+    ? 0
+    : Math.round((completedGuidelinesCount.value / totalGuidelinesCount.value) * 100),
+);
 
 const totalTopicsCount = computed(() => allTopics.length);
 const completedCount = computed(() =>
@@ -108,23 +123,65 @@ onBeforeUnmount(() => {
 
       <!-- Progress summary -->
       <div class="sidebar-progress">
-        <div class="progress-row">
-          <span>Postęp nauki</span>
-          <strong class="mono">{{ completedCount }}/{{ totalTopicsCount }}</strong>
+        <div class="progress-block is-priority">
+          <div class="progress-row">
+            <span class="progress-label-priority">Wytyczne 10.12</span>
+            <strong class="mono">{{ completedGuidelinesCount }}/{{ totalGuidelinesCount }}</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            :aria-valuenow="guidelinesProgressPercent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-label="`Opanowano ${completedGuidelinesCount} z ${totalGuidelinesCount} punktów wytycznych na 10.12`"
+          >
+            <div
+              class="progress-fill is-priority"
+              :class="{ 'is-complete': completedGuidelinesCount === totalGuidelinesCount }"
+              :style="{ inlineSize: `${guidelinesProgressPercent}%` }"
+            />
+          </div>
         </div>
-        <div
-          class="progress-track"
-          role="progressbar"
-          :aria-valuenow="progressPercent"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          :aria-label="`Opanowano ${completedCount} z ${totalTopicsCount} tematów`"
-        >
-          <div class="progress-fill" :style="{ inlineSize: `${progressPercent}%` }" />
+
+        <div class="progress-block">
+          <div class="progress-row">
+            <span>Działy wykładu</span>
+            <strong class="mono">{{ completedCount }}/{{ totalTopicsCount }}</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            :aria-valuenow="progressPercent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-label="`Opanowano ${completedCount} z ${totalTopicsCount} tematów`"
+          >
+            <div class="progress-fill" :style="{ inlineSize: `${progressPercent}%` }" />
+          </div>
         </div>
       </div>
 
       <nav class="sidebar-nav" aria-label="Dział i tematy">
+        <div class="nav-group nav-group-priority">
+          <p class="nav-heading is-priority">Priorytet na 10.12</p>
+          <RouterLink
+            to="/kolokwium-10-12"
+            class="nav-item nav-item-priority"
+            active-class="is-active"
+          >
+            <Target :size="17" class="priority-nav-icon" aria-hidden="true" />
+            <span class="nav-label">Kolokwium 10.12 (Wytyczne)</span>
+            <span
+              class="priority-counter mono"
+              :class="{ 'is-complete': completedGuidelinesCount === totalGuidelinesCount }"
+              :aria-label="`Opanowano ${completedGuidelinesCount} z ${totalGuidelinesCount}`"
+            >
+              {{ completedGuidelinesCount }}/{{ totalGuidelinesCount }}
+            </span>
+          </RouterLink>
+        </div>
+
         <div class="nav-group">
           <RouterLink to="/" class="nav-item" active-class="is-active" exact-active-class="is-active">
             <Compass :size="17" aria-hidden="true" />
@@ -220,11 +277,11 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="search-trigger"
-            aria-label="Szukaj pojęć, wzorów, tematów i zadań (Ctrl+K)"
+            aria-label="Szukaj wytycznych 10.12, pojęć, wzorów, tematów i zadań (Ctrl+K)"
             @click="openGlobalSearch()"
           >
             <Search :size="16" aria-hidden="true" />
-            <span class="search-placeholder">Szukaj pojęć, wzorów, zadań…</span>
+            <span class="search-placeholder">Szukaj: wytyczne 10.12, wzory, zadania…</span>
             <kbd class="search-kbd">Ctrl K</kbd>
           </button>
         </div>
@@ -358,19 +415,33 @@ onBeforeUnmount(() => {
 }
 
 .sidebar-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
   padding: 0.75rem 0.85rem;
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
 }
 
+.progress-block.is-priority {
+  padding-block-end: 0.65rem;
+  border-block-end: 1px dashed var(--border-subtle);
+}
+
 .progress-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  gap: 0.5rem;
+  font-size: 0.79rem;
   color: var(--ink-secondary);
-  margin-block-end: 0.45rem;
+  margin-block-end: 0.4rem;
+}
+
+.progress-label-priority {
+  font-weight: 700;
+  color: var(--color-trap);
 }
 
 .progress-track {
@@ -386,6 +457,14 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--color-micro), var(--color-macro));
   transition: inline-size 0.3s ease;
+}
+
+.progress-fill.is-priority {
+  background: linear-gradient(90deg, var(--color-trap), var(--color-micro));
+}
+
+.progress-fill.is-priority.is-complete {
+  background: var(--color-success);
 }
 
 .sidebar-nav {
@@ -416,6 +495,60 @@ onBeforeUnmount(() => {
 
 .nav-heading.is-macro {
   color: var(--color-macro);
+}
+
+.nav-heading.is-priority {
+  color: var(--color-trap);
+}
+
+.nav-group-priority {
+  padding-block-end: 0.35rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.nav-item-priority {
+  background: var(--color-trap-soft);
+  border: 1px solid var(--color-trap-border);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.nav-item-priority:hover {
+  background: color-mix(in srgb, var(--color-trap-soft) 72%, var(--bg-elevated));
+  border-color: var(--color-trap);
+  color: var(--ink-primary);
+}
+
+.nav-item-priority.is-active {
+  background: var(--color-trap-soft);
+  border-color: var(--color-trap);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.priority-nav-icon {
+  color: var(--color-trap);
+  flex-shrink: 0;
+}
+
+.priority-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: var(--color-trap);
+  border: 1px solid var(--color-trap-border);
+  flex-shrink: 0;
+}
+
+.priority-counter.is-complete {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: var(--color-success);
 }
 
 .nav-list {

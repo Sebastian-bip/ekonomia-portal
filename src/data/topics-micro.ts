@@ -188,6 +188,14 @@ export const microTopics: Topic[] = [
                   'Punkty wcześniej nierealne (L) stają się osiągalne w dwóch sytuacjach: (1) wzrost wielkości zasobów czynników produkcji (inwestycje w kapitał, napływ pracowników, odkrycie surowców) lub (2) wzrost efektywności i wydajności czynników produkcji (postęp techniczny, innowacje, szkolenia, lepsza organizacja pracy i motywacja).',
               },
             ],
+            graph: {
+              type: 'ppf',
+              preset: 'bread-machines',
+              title: 'Krzywa transformacji (PPF): Chleb vs Maszyny (slajdy 37–39)',
+              caption:
+                'Zobacz punkty efektywne (A–J) na krzywej, punkt nieefektywny (K) pod krzywą oraz punkt nierealny (L) nad krzywą wraz z rosnącym kosztem alternatywnym.',
+              interactive: true,
+            },
           },
         ],
         quickCheck: {
@@ -445,6 +453,14 @@ export const microTopics: Topic[] = [
               ],
               highlightFirstColumn: true,
             },
+            graph: {
+              type: 'demand-special',
+              preset: 'atypical',
+              title: 'Nietypowe funkcje i paradoksy popytu (Giffen, Veblen, popyt sztywny)',
+              caption:
+                'Porównaj typową opadającą krzywą popytu z krzywymi o dodatnim nachyleniu (paradoks Giffena i Veblena) oraz popytem sztywnym.',
+              interactive: true,
+            },
           },
         ],
         quickCheck: {
@@ -649,6 +665,14 @@ export const microTopics: Topic[] = [
               'Wraz ze wzrostem dochodu konsumenta wydatki na żywność rosną kwotowo, ale ich procentowy udział w strukturze domowego budżetu maleje (dla żywności 0 < E_I < 1). Krzywa Engla pokazuje zależność wielkości popytu Q od dochodu I: dla dóbr podrzędnych powyżej progu dochodu I_1 zawraca w lewo (E_I < 0), dla podstawowych wypłaszcza się (0 < E_I < 1), dla odzieży/mieszkań jest prostą pod kątem 45° (E_I = 1), a dla luksusowych rośnie coraz szybciej (E_I > 1).',
           },
         ],
+        graph: {
+          type: 'demand-special',
+          preset: 'engel',
+          title: 'Krzywe Engla — zależność popytu od dochodu (slajdy 136–141)',
+          caption:
+            'Porównaj przebieg krzywej Engla dla dóbr podrzędnych (E_I < 0), podstawowych (0 < E_I < 1), proporcjonalnych (E_I = 1) i luksusowych (E_I > 1).',
+          interactive: true,
+        },
         subsections: [
           {
             id: 'elastycznosc-cenowa-podazy',
@@ -878,6 +902,14 @@ export const microTopics: Topic[] = [
               'Zadanie 3 (Dk = 4000, cx = 20, cy = 100): Qy = 40 − 0,2·Qx (przecięcia: Xmax = 200, Ymax = 40). Zadanie 4 (Dk = 2000, cx = 2, cy = 4 → Xmax = 1000, Ymax = 500): (a) wzrost Dk o 1000 → przesunięcie równoległe do Xmax = 1500, Ymax = 750; (b) wzrost cx z 2 do 4 → obrót do Xmax = 500 przy stałym Ymax = 500; (c) podwojenie Dk, cx i cy → linia budżetu pozostaje identyczna!',
           },
         ],
+        graph: {
+          type: 'consumer',
+          preset: 'budget-drawing',
+          title: 'Rysowanie i przekształcenia linii ograniczenia budżetowego (slajdy 19–22)',
+          caption:
+            'Zobacz przesunięcie równoległe (zmiana Dk), obrót wokół osi (zmiana cx lub cy) oraz brak zmiany po podwojeniu dochodu i obu cen.',
+          interactive: true,
+        },
         quickCheck: {
           id: 'qc-kons-3',
           question: 'Dochód konsumenta oraz ceny obu kupowanych przez niego dóbr (X i Y) wzrosły jednocześnie dwukrotnie. Co stanie się z jego linią ograniczenia budżetowego?',
@@ -1104,6 +1136,14 @@ export const microTopics: Topic[] = [
               'Od punktu a (maksimum MP = 11, odpowiadającego punktowi przegięcia A krzywej Q) dalsze zwiększanie nakładu czynnika zmiennego L przy stałym kapitale daje coraz mniejsze przyrosty produkcji całkowitej (MP spada). W punkcie b (L = 5) MP przecina AP w jego maksimum (8). W punkcie C/c (L = 7) MP = 0, a Q osiąga maksimum (42); przy L = 8 MP jest ujemne (−2) i Q spada.',
           },
         ],
+        graph: {
+          type: 'production',
+          preset: 'short-run',
+          title: 'Krótkookresowa funkcja produkcji: Pc (TP), Pp (AP) i Pk (MP)',
+          caption:
+            'Śledź punkty a/A (próg prawa malejących przychodów, L = 4), b (maksimum AP, L = 5) oraz C/c (maksimum Q przy MP = 0, L = 7).',
+          interactive: true,
+        },
         subsections: [
           {
             id: 'izokwanty-izokoszty-efekty-skali',
@@ -1189,10 +1229,10 @@ export const microTopics: Topic[] = [
         ],
         graph: {
           type: 'cost-curves',
-          preset: 'interactive',
-          title: 'Interaktywne krzywe kosztów firmy: MC, ATC, AVC i AFC',
+          preset: 'ot-vs-oe',
+          title: 'Krzywe kosztów krótkookresowych: OT (min ATC), OE (MR = MC) i cena zamknięcia cz',
           caption:
-            'Przesuwaj poziom ceny P, aby zobaczyć 3 strefy decyzji firmy: zysk ekonomiczny (P > min ATC), racjonalną stratę z dalszą produkcją (min AVC < P < min ATC) oraz zamknięcie (P < min AVC).',
+            'Przesuwaj poziom ceny P, aby porównać Optimum Technologiczne (OT) z Optimum Ekonomicznym (OE) oraz strefy zysku, racjonalnej straty i zamknięcia.',
           interactive: true,
         },
         quickCheck: {
@@ -1387,6 +1427,14 @@ export const microTopics: Topic[] = [
             ],
           },
         ],
+        graph: {
+          type: 'market-structures-compare',
+          preset: 'kd-vs-monopol',
+          title: 'Porównanie równowagi: konkurencja doskonała (p = MC) vs monopol (MR = MC)',
+          caption:
+            'Zestawienie wielkości produkcji, ceny i dobrobytu (DWL) dla konkurencji doskonałej (Qkd = 50, pkd = 12 zł) oraz monopolu (Qm = 25, pm = 15 zł).',
+          interactive: true,
+        },
         quickCheck: {
           id: 'qc-struk-2',
           question: 'Jaki warunek wyznacza długookresową równowagę przedsiębiorstwa w konkurencji doskonałej?',

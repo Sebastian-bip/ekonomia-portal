@@ -4,13 +4,15 @@ export const examData: ExamData = {
   overview: {
     title: 'Strefa Kolokwium z Ekonomii',
     subtitle:
-      'Kompletny trening przed kolokwium (dr E. Ratowska-Dziobiak, UŁ) — 47 pytań ABCD, 30 zdań do dokończenia, 38 fiszek definicyjnych oraz 15 zweryfikowanych zadań obliczeniowych dla Mikroekonomii i Makroekonomii.',
+      'Trening przed kolokwium 10.12 (dr E. Ratowska-Dziobiak, UŁ): wzory na kolokwium będą udostępnione BEZ rozpisywania symboli. Test: pytania 1-krotnego wyboru (ABCD), pytania otwarte/opisowe i zadania w stylu wykładu. Zakres: 9 punktów wytycznych — mikro/makro, rzadkość, racjonalne gospodarowanie, PPF, rynek i ceny min/max, popyt i elastyczności (cenowa, dochodowa, mieszana, owczy pęd, snobizm, prawo Engla), podaż i Esp, konsument (Dk = cxQx + cyQy, Gossen), przedsiębiorstwo (prawo malejących przychodów, koszty, OT/OE, KD vs monopol).',
     seniorTipCallout: {
       variant: 'tip',
       title: 'Relacja ze starszego rocznika + oficjalny format zaliczenia (Wykład 1, Slajdy 14–15)',
       content:
         '„U nas to było tak, że nas spytała, czy chcemy podzielone czy razem, no i my chcieliśmy podzielone (...) ogólnie było chyba jakoś 11 zadań abcd, potem z 2–3 zadania typu dokończ zdanie, potem jakieś definicje i 2–3 zadania do policzenia, i na makroekonomii w sumie to samo.” Potwierdzają to Slajdy 14–15 z pierwszego wykładu: zaliczenie pisemne łączy test wyboru (ABCD / ew. Prawda-Fałsz), zdania do uzupełnienia, krótkie definicje oraz zadania obliczeniowe i graficzne (akceptowana jest zarówno notacja Mankiwa & Taylora, jak i Milewskiego & Kwiatkowskiego).',
       points: [
+        'KOLOKWIUM 10.12: wzory będą podane bez rozpisywania symboli — naucz się rozpoznawać, który wzór dotyczy czego i co oznacza każdy symbol (elastyczności, koszty, Pk i Pp).',
+        'Struktura 10.12: pytania 1-krotnego wyboru ABCD + pytania otwarte/opisowe + zadania jak z wykładu; odpowiedzi otwarte pisz według punktów kontrolnych.',
         'Głosujcie za PODZIELONYM kolokwium (osobno Mikro, osobno Makro) — osobne zestawy wzorów i mniejsze ryzyko pomieszania symboli (np. elastyczności z deflatorem).',
         'W zadaniach z elastyczności pamiętaj o konwencji wykładowej „zakładamy E < 0” — zapisuj wynik z minusem i w nawiasie moduł |E| wraz ze słowną interpretacją.',
         'W zadaniach obliczeniowych ZAWSZE zapisz: (1) wzór ogólny, (2) podstawienie liczb, (3) wynik z jednostką i znakiem, (4) jedno zdanie interpretacji ekonomicznej.',
@@ -108,6 +110,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-1',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 1,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       sourceNote: 'Wykład 1 • Slajd 21',
       question: 'Które z poniższych stwierdzeń jest sądem normatywnym?',
@@ -126,6 +130,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-2',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 4,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       sourceNote: 'Wykład 1 • Slajdy 34, 39–41',
       question:
@@ -145,6 +151,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-3',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 3,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       sourceNote: 'Wykład 1 • Slajd 34 i 48',
       question:
@@ -164,6 +172,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-4',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Roz_3A.docx • Wykres Q20 (Zdjęcie 1)',
       question:
@@ -183,6 +193,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-5',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Mankiw & Taylor s. 146 • Zad. 3 (Zdjęcie 3)',
       question:
@@ -202,6 +214,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-6',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Mankiw & Taylor s. 146 • Zad. 4 (Zdjęcie 3)',
       question:
@@ -221,6 +235,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-7',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Wykład 1 • Slajd 82',
       question:
@@ -240,6 +256,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-8',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Wykład 1 • Slajdy 94–97',
       question:
@@ -259,6 +277,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-9',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Wykład 1 • Slajdy 110–111',
       question:
@@ -278,6 +298,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-10',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'E_08_Elastyczność • Zdjęcie 4 (zakładamy E < 0)',
       question:
@@ -297,6 +319,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-11',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Mankiw & Taylor s. 146–147 • Zad. 5e (Zdjęcie 2)',
       question:
@@ -316,6 +340,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-12',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 7,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Mankiw & Taylor s. 147 • Zad. 7 (Zdjęcie 2)',
       question:
@@ -335,6 +361,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-13',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'Wykład 1 • Slajdy 135–141',
       question:
@@ -354,6 +382,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-14',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'E_08_Elastyczność • Zdjęcie 5',
       question:
@@ -373,6 +403,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-15',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       sourceNote: 'E_08_Elastyczność • Zdjęcie 4',
       question:
@@ -392,6 +424,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-16',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       sourceNote: 'Wykład 2 • konsument.pptx Slajdy 4, 10',
       question:
@@ -409,6 +443,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-17',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       sourceNote: 'Wykład 2 • konsument.pptx Slajdy 12–13',
       question:
@@ -426,6 +462,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-18',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       sourceNote: 'Wykład 2 • konsument.pptx Slajd 22, Zad. 4c',
       question:
@@ -445,6 +483,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-19',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       sourceNote: 'Wykład 2 • konsument.pptx Slajdy 23–24',
       question:
@@ -462,6 +502,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-20',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       sourceNote: 'Wykład 3 • przedsiębiorstwo.pptx Slajd 25',
       question:
@@ -481,6 +523,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-21',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       sourceNote: 'Wykład 3 • przedsiębiorstwo.pptx Slajdy 52, 67–68',
       question:
@@ -500,6 +544,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-22',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       sourceNote: '8.11 monopol.docx • Q177 (Zdjęcie 8)',
       question:
@@ -519,6 +565,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-23',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       sourceNote: '8.11 monopol.docx • Q178 (Zdjęcia 6–8)',
       question:
@@ -538,6 +586,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-24',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       sourceNote: '8.11 monopol.docx • Q179 (Zdjęcia 6–8)',
       question:
@@ -557,6 +607,8 @@ export const examData: ExamData = {
     {
       id: 'abcd-micro-25',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       sourceNote: 'Wykład 3 • Slajdy 88–94',
       question:
@@ -578,6 +630,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-1',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajdy 4–5',
       question:
@@ -597,6 +650,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-2',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 9',
       question:
@@ -616,6 +670,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-3',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 8',
       question:
@@ -633,6 +688,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-4',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajdy 15–16',
       question:
@@ -652,6 +708,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-5',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajd 19 (diagram chleba)',
       question:
@@ -671,6 +728,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-6',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajdy 21–22',
       question:
@@ -688,6 +746,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-7',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajd 22',
       question:
@@ -707,6 +766,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-8',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Mankiw & Taylor • Metoda wydatkowa',
       question:
@@ -724,6 +784,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-9',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajdy 23 i 28',
       question:
@@ -743,6 +804,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-10',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajdy 24–25',
       question:
@@ -760,6 +822,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-11',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajd 26',
       question:
@@ -777,6 +840,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-12',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       sourceNote: 'Wykład 4 • PKB Slajd 27',
       question:
@@ -796,6 +860,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-13',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 29',
       question:
@@ -813,6 +878,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-14',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 52',
       question:
@@ -830,6 +896,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-15',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajdy 41, 50, 53',
       question:
@@ -847,6 +914,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-16',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajdy 58–60',
       question:
@@ -866,6 +934,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-17',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajdy 71–73',
       question:
@@ -883,6 +952,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-18',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 1 • Slajd 65 (10. zasada ekonomii)',
       question:
@@ -900,6 +970,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-19',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 81',
       question:
@@ -917,6 +988,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-20',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajdy 84–85',
       question:
@@ -934,6 +1006,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-21',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 87',
       question:
@@ -953,6 +1026,7 @@ export const examData: ExamData = {
     {
       id: 'abcd-macro-22',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       sourceNote: 'Wykład 4 • PKB Slajd 90',
       question:
@@ -967,6 +1041,330 @@ export const examData: ExamData = {
       explanation:
         'Model Solowa–Swana (1956) wskazuje na akumulację kapitału rzeczowego, kapitału ludzkiego, zasób pracy i postęp technologiczny, a współczesne rozszerzenia dodają jakość instytucji (prawa własności, praworządność), stabilność makroekonomiczną i otwartość handlową.',
     },
+    {
+      "id": "abcd-micro-26",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "sourceNote": "Wykład 1 • Slajdy 5–10",
+      "is1012Scope": true,
+      "guidelineNumber": 1,
+      "question": "Które z poniższych zagadnień należy do MIKROekonomii, a nie do makroekonomii?",
+      "options": [
+        "Wpływ stóp procentowych NBP na inflację w całym kraju",
+        "Decyzja pojedynczej firmy o wielkości produkcji maksymalizującej zysk",
+        "Zmiany PKB Polski w kolejnych kwartałach",
+        "Poziom bezrobocia w gospodarce narodowej"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mikroekonomia bada zachowania pojedynczych podmiotów (gospodarstwo domowe, firma) i pojedyncze rynki; makroekonomia — wielkości zagregowane (PKB, inflacja, bezrobocie).",
+      "trapNote": "Bezrobocie, inflacja i PKB to agregaty — zawsze makro, nawet gdy dotyczą jednego regionu."
+    },
+    {
+      "id": "abcd-micro-27",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "sourceNote": "Wykład 1 • Slajdy 28–33",
+      "is1012Scope": true,
+      "guidelineNumber": 2,
+      "question": "Rzadkość zasobów w ekonomii oznacza, że:",
+      "options": [
+        "zasoby występują wyłącznie w biednych krajach",
+        "zasoby są ograniczone wobec nieograniczonych potrzeb, więc trzeba wybierać i ponosić koszt alternatywny",
+        "dobra rzadkie to wyłącznie dobra luksusowe",
+        "problem rzadkości znika w gospodarce rynkowej"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rzadkość to relacja ograniczonych zasobów do nieograniczonych potrzeb — dotyczy każdej gospodarki i zmusza do wyboru (koszt alternatywny).",
+      "trapNote": "Rzadkość nie oznacza „rzadko spotykany” — woda i powietrze też mogą być dobrami rzadkimi w ujęciu ekonomicznym."
+    },
+    {
+      "id": "abcd-micro-28",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "sourceNote": "Wykład 1 • Slajd 48",
+      "is1012Scope": true,
+      "guidelineNumber": 3,
+      "question": "Biznesplan: przychód roczny 300 tys. zł, koszty księgowe (jawne) 180 tys. zł, utracone wynagrodzenie właściciela w innej pracy 70 tys. zł, utracone odsetki od zainwestowanego kapitału własnego 20 tys. zł. Zysk ekonomiczny wynosi:",
+      "options": [
+        "120 tys. zł",
+        "50 tys. zł",
+        "30 tys. zł",
+        "−30 tys. zł"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zysk ekonomiczny = przychód − koszty księgowe − koszty alternatywne (utracone zarobki i odsetki): 300 − 180 − 70 − 20 = 30 tys. zł. Zysk księgowy to 120 tys. zł.",
+      "trapNote": "Wybór 120 tys. zł to zysk księgowy — pomija koszty alternatywne."
+    },
+    {
+      "id": "abcd-micro-29",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "sourceNote": "Wykład 1 • Slajd 37",
+      "is1012Scope": true,
+      "guidelineNumber": 4,
+      "question": "PPF gospodarki dwóch dóbr: (100 chleba; 0 maszyn), (70 chleba; 10 maszyn), (30 chleba; 20 maszyn). Jaki jest koszt alternatywny pierwszych 10 maszyn wyrażony w chlebie?",
+      "options": [
+        "10 chleba",
+        "30 chleba",
+        "70 chleba",
+        "100 chleba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Przejście z (100; 0) do (70; 10): rezygnujemy z 30 chleba, aby mieć 10 maszyn → 3 chleba za maszynę, czyli 30 chleba za pierwsze 10 maszyn. Kolejne 10 maszyn kosztuje 40 chleba (rosnący koszt alternatywny).",
+      "trapNote": "Nie myl kosztu 10 maszyn (30 chleba) z kosztem jednej maszyny (3 chleba)."
+    },
+    {
+      "id": "abcd-micro-30",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • Slajd 110",
+      "is1012Scope": true,
+      "guidelineNumber": 5,
+      "question": "Cena równowagi to 20 zł. Rząd wprowadza cenę MINIMALNĄ 15 zł. Skutek:",
+      "options": [
+        "nadwyżka rynkowa",
+        "niedobór rynkowy",
+        "cena minimalna jest niewiążąca — rynek pozostaje w równowadze 20 zł",
+        "spadek ceny rynkowej do 15 zł"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cena minimalna wiąże tylko, gdy jest USTALONA POWYŻEJ ceny równowagi (wtedy nadwyżka). Cena maksymalna wiąże tylko, gdy jest PONIŻEJ równowagi (wtedy niedobór).",
+      "trapNote": "Cena min poniżej równowagi i cena max powyżej równowagi są niewiążące."
+    },
+    {
+      "id": "abcd-micro-31",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • Slajd 110",
+      "is1012Scope": true,
+      "guidelineNumber": 5,
+      "question": "Równowaga: P* = 20, Q* = 600. Cena maksymalna ustalona na poziomie 15 zł powoduje:",
+      "options": [
+        "nadwyżkę podaży",
+        "niedobór, ponieważ Qd > Qs",
+        "wzrost ceny rynkowej do 25 zł",
+        "brak skutków, bo każda cena maks jest niewiążąca"
+      ],
+      "correctIndex": 1,
+      "explanation": "Przy cenie poniżej równowagi popyt rośnie, a podaż maleje: Qd > Qs, czyli niedobór (kolejki, czarny rynek).",
+      "trapNote": "Ilość faktycznie sprzedana to Qs (krótsza strona rynku), nie Qd."
+    },
+    {
+      "id": "abcd-micro-32",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • paradoksy popytu",
+      "is1012Scope": true,
+      "guidelineNumber": 6,
+      "question": "Efekt snobizmu (paradoks Veblena) polega na tym, że:",
+      "options": [
+        "popyt na dobro podrzędne rośnie wraz ze wzrostem jego ceny, bo brak substytutów",
+        "popyt na dobro prestiżowe rośnie, gdy rośnie jego cena, bo służy demonstracji statusu",
+        "konsument kupuje więcej, bo wszyscy inni kupują",
+        "popyt rośnie, bo oczekiwany jest dalszy wzrost ceny"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veblen: dobra prestiżowe — wyższa cena zwiększa prestiż, więc popyt rośnie. Giffen: dobro podrzędne zajmujące duży udział w budżecie. Spekulacyjny: oczekiwanie dalszego wzrostu cen.",
+      "trapNote": "Opcja A to Giffen, C to owczy pęd (efekt bandwagon), D to paradoks spekulacyjny."
+    },
+    {
+      "id": "abcd-micro-33",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • paradoksy popytu",
+      "is1012Scope": true,
+      "guidelineNumber": 6,
+      "question": "Konsument kupuje modny produkt tylko dlatego, że kupuje go większość znajomych, mimo wyższej ceny. To przykład:",
+      "options": [
+        "efektu owczego pędu (bandwagon)",
+        "efektu snobizmu",
+        "paradoksu Giffena",
+        "prawa Engla"
+      ],
+      "correctIndex": 0,
+      "explanation": "Owczy pęd: popyt jednostki rośnie, bo rośnie popyt innych (zewnętrzny efekt sieci). Snobizm działa odwrotnie: dobro jest cenione za wyjątkowość.",
+      "trapNote": "Snobizm = chęć wyróżnienia się; owczy pęd = chęć dopasowania się."
+    },
+    {
+      "id": "abcd-micro-34",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • prawo Engla",
+      "is1012Scope": true,
+      "guidelineNumber": 6,
+      "question": "Dochód rodziny wzrósł o 10%, a wydatki na żywność o 4%. Dochodowa elastyczność popytu na żywność wynosi 0,4. Zgodnie z prawem Engla:",
+      "options": [
+        "udział wydatków na żywność w budżecie maleje; żywność to dobro normalne konieczne",
+        "udział żywności rośnie; to dobro luksusowe",
+        "żywność to dobro podrzędne",
+        "udział żywności w budżecie nie zmienia się"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dla 0 < Ey < 1 dobro jest normalne konieczne (podstawowe): wydatki rosną wolniej niż dochód, więc udział w budżecie maleje (prawo Engla).",
+      "trapNote": "Dobro podrzędne ma Ey < 0 — wydatki maleją przy wzroście dochodu."
+    },
+    {
+      "id": "abcd-micro-35",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • Slajd 154",
+      "is1012Scope": true,
+      "guidelineNumber": 7,
+      "question": "Który czynnik przesuwa krzywą PODAŻY w prawo?",
+      "options": [
+        "wzrost ceny własnej dobra",
+        "postęp technologiczny obniżający koszty produkcji",
+        "wzrost dochodów konsumentów",
+        "moda na dane dobro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Determinanty podaży: ceny czynników produkcji, technologia, podatki i dotacje, liczba producentów, oczekiwania, ceny dóbr powiązanych w produkcji. Zmiana ceny własnej to ruch WZDŁUŻ krzywej.",
+      "trapNote": "Dochód i moda przesuwają krzywą popytu, nie podaży."
+    },
+    {
+      "id": "abcd-micro-36",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "sourceNote": "Wykład 2 • Slajd 154",
+      "is1012Scope": true,
+      "guidelineNumber": 7,
+      "question": "Cena dobra wzrosła z 10 zł do 12 zł, a wielkość podaży z 100 do 120 szt. Elastyczność cenowa podaży (metoda punktu środkowego) jest równa:",
+      "options": [
+        "0,5",
+        "1",
+        "1,2",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "ΔQ/średnia Q = 20/110 ≈ 18,2%; ΔP/średnia P = 2/11 ≈ 18,2%. Esp = 1 — podaż o jednostkowej elastyczności.",
+      "trapNote": "Użycie wartości początkowych zamiast średnich daje 20% / 20% = 1 tylko przez przypadek — trzymaj się punktu środkowego."
+    },
+    {
+      "id": "abcd-micro-37",
+      "track": "micro",
+      "topicSlug": "teoria-konsumenta",
+      "sourceNote": "Wykład 3 • Slajd 22",
+      "is1012Scope": true,
+      "guidelineNumber": 8,
+      "question": "Linia budżetu: Dk = cx·Qx + cy·Qy. Jeśli wzrośnie tylko dochód Dk (ceny bez zmian), linia budżetu:",
+      "options": [
+        "przesuwa się równolegle w prawo (na zewnątrz)",
+        "obraca się wokół punktu na osi Y",
+        "przesuwa się równolegle w lewo",
+        "nie zmienia położenia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Punkty przecięcia z osiami to Dk/cx i Dk/cy — oba rosną proporcjonalnie, nachylenie −cx/cy bez zmian, więc przesunięcie równoległe na zewnątrz.",
+      "trapNote": "Obrót linii następuje dopiero przy zmianie ceny jednego dobra."
+    },
+    {
+      "id": "abcd-micro-38",
+      "track": "micro",
+      "topicSlug": "teoria-konsumenta",
+      "sourceNote": "Wykład 3 • Slajd 22",
+      "is1012Scope": true,
+      "guidelineNumber": 8,
+      "question": "Cena dobra X (cx) wzrosła, Dk i cy bez zmian. Linia budżetu:",
+      "options": [
+        "przesuwa się równolegle w prawo",
+        "obraca się wokół punktu na osi Y, a przecięcie z osią X przesuwa się w lewo",
+        "obraca się wokół punktu na osi X",
+        "przesuwa się równolegle w lewo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dk/cy się nie zmienia (punkt na osi Y stały), a Dk/cx maleje — linia staje się bardziej stroma (nachylenie −cx/cy rośnie).",
+      "trapNote": "Zapamiętaj: zmiana ceny = obrót wokół punktu na osi drugiego dobra."
+    },
+    {
+      "id": "abcd-micro-39",
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "sourceNote": "Wykład 4 • Slajd 30",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "question": "W krótkim okresie produkt krańcowy pracy (Pk) zaczyna maleć od trzeciego pracownika. Co to oznacza?",
+      "options": [
+        "spadek produktu całkowitego już od 3. pracownika",
+        "działanie prawa malejących przychodów — każdy kolejny pracownik dodaje coraz mniej do produkcji",
+        "koniec krótkiego okresu",
+        "wzrost kosztów stałych"
+      ],
+      "correctIndex": 1,
+      "explanation": "Prawo malejących przychodów: przy stałych pozostałych nakładach (kapitał) kolejna jednostka zmiennego czynnika daje coraz mniejszy przyrost Pc. Pc nadal rośnie, dopóki Pk > 0.",
+      "trapNote": "Malejący Pk nie oznacza malejącego Pc — Pc maleje dopiero przy Pk < 0."
+    },
+    {
+      "id": "abcd-micro-40",
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "sourceNote": "Wykład 4 • Slajd 30",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "question": "Krzywa produktu krańcowego Pk przecina krzywą produktu przeciętnego Pp:",
+      "options": [
+        "w minimum Pp",
+        "w maksimum Pp",
+        "zawsze w punkcie Pc = 0",
+        "nigdy, bo Pk < Pp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gdy Pk > Pp, średnia rośnie; gdy Pk < Pp, maleje. Zatem Pk = Pp w maksimum Pp.",
+      "trapNote": "Analogia: MC przecina ATC w minimum ATC."
+    },
+    {
+      "id": "abcd-micro-41",
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "sourceNote": "Wykład 4 • Slajd 71",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "question": "Optimum technologiczne (OT) przedsiębiorstwa to wielkość produkcji, przy której:",
+      "options": [
+        "MC = P",
+        "przeciętny koszt całkowity ATC jest najniższy",
+        "zysk całkowity jest największy",
+        "przychód krańcowy MR = 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "OT = min ATC (MC = ATC). Optimum ekonomiczne (OE) to Q maksymalizujące zysk: MC = MR (= P w konkurencji doskonałej).",
+      "trapNote": "OT i OE zbiegają się dopiero w równowadze długookresowej konkurencji doskonałej."
+    },
+    {
+      "id": "abcd-micro-42",
+      "track": "micro",
+      "topicSlug": "struktury-rynku-i-monopol",
+      "sourceNote": "Wykład 5 • Slajd 80",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "question": "Monopolista: Kc = 10Q + Q², Uc (przychód całkowity) = 130Q − 0,5Q². Optymalna produkcja to:",
+      "options": [
+        "Q = 20",
+        "Q = 30",
+        "Q = 40",
+        "Q = 60"
+      ],
+      "correctIndex": 2,
+      "explanation": "MR = 130 − Q, MC = 10 + 2Q. MR = MC → 120 = 3Q → Q = 40. Cena z popytu: P = 130 − 0,5·40 = 110.",
+      "trapNote": "Cena NIE wynika z MR = MC — odczytujemy ją z krzywej popytu."
+    },
+    {
+      "id": "abcd-micro-43",
+      "track": "micro",
+      "topicSlug": "struktury-rynku-i-monopol",
+      "sourceNote": "Wykład 5 • Slajdy 75–80",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "question": "Główna różnica między konkurencją doskonałą (KD) a monopolem w równowadze to:",
+      "options": [
+        "w KD P = MC, a monopolista ustala P > MC (MR = MC)",
+        "w KD P > MC, a w monopolu P = MC",
+        "monopolista produkuje więcej niż KD",
+        "w KD firma ma wpływ na cenę"
+      ],
+      "correctIndex": 0,
+      "explanation": "Firma w KD jest cenobiorcą (MR = P), więc P = MC. Monopolista ma malejący MR < P, produkuje mniej i żąda wyższej ceny — powstaje strata społeczna (DWL).",
+      "trapNote": "Monopolista zawsze produkuje MNIEJ i drożej niż KD przy tych samych kosztach."
+    },
   ],
 
   sentenceCompletions: [
@@ -976,6 +1374,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-1',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 3,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       promptBefore:
         'Zasada racjonalnego gospodarowania w wariancie minimalizacji nakładu polega na osiągnięciu danego efektu przy',
@@ -989,6 +1389,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-2',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 4,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       promptBefore:
         'Krzywa transformacji (PPF) ma kształt wklęsły względem początku układu współrzędnych, ponieważ czynniki produkcji nie są doskonałymi substytutami, co wywołuje',
@@ -1001,6 +1403,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-3',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 2,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       promptBefore: 'Koszt alternatywny podjęcia danej decyzji ekonomicznej to',
       blankAnswer: 'wartość najlepszej utraconej (niepodjętej) alternatywy',
@@ -1012,6 +1416,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-4',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Prawo popytu (Alfreda Marshalla) głosi, że przy założeniu ceteris paribus między ceną dobra a wielkością popytu zachodzi zależność odwrotna: wraz ze wzrostem ceny',
@@ -1024,6 +1430,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-5',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'W paradoksie Veblena popyt na dobra luksusowe maleje wraz ze spadkiem ich ceny (i rośnie przy wzroście ceny), ponieważ wysoka cena służy',
@@ -1036,6 +1444,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-6',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Cena maksymalna jest wiążąca, gdy zostanie ustalona poniżej ceny równowagi, i prowadzi do powstania',
@@ -1048,6 +1458,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-7',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Popyt nazywamy nieelastycznym względem ceny, gdy wartość bezwzględna współczynnika cenowej elastyczności popytu jest',
@@ -1060,6 +1472,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-8',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Gdy popyt na dobro jest wysoce elastyczny (|E_dp| > 1), obniżka jego ceny powoduje, że łączny przychód sprzedawców (TR)',
@@ -1073,6 +1487,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-9',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Dwa dobra są dobrami komplementarnymi, jeśli ich mieszana (krzyżowa) elastyczność popytu jest',
@@ -1085,6 +1501,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-10',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       promptBefore:
         'Prawo Engla głosi, że wraz ze wzrostem dochodu gospodarstwa domowego wydatki na żywność rosną kwotowo, ale',
@@ -1097,6 +1515,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-11',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       promptBefore:
         'Pierwsze prawo Gossena (prawo malejącej użyteczności krańcowej) mówi, że w miarę zwiększania konsumpcji danego dobra',
@@ -1109,6 +1529,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-12',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       promptBefore:
         'Zgodnie z drugim prawem Gossena konsument maksymalizuje użyteczność całkowitą przy danym budżecie wtedy, gdy',
@@ -1121,6 +1543,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-13',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       promptBefore:
         'Prawo malejących przychodów krańcowych działa wyłącznie w okresie krótkim (gdy co najmniej jeden czynnik produkcji jest stały) i oznacza, że zwiększając nakłady czynnika zmiennego od pewnego momentu',
@@ -1133,6 +1557,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-14',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       promptBefore:
         'Krzywa kosztu krańcowego (MC) przecina krzywe kosztu przeciętnego zmiennego (AVC) oraz przeciętnego całkowitego (ATC) od dołu w',
@@ -1145,6 +1571,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-15',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       promptBefore:
         'W krótkim okresie przedsiębiorstwo ponoszące stratę ekonomiczną powinno kontynuować produkcję tak długo, jak długo cena rynkowa jest',
@@ -1157,6 +1585,8 @@ export const examData: ExamData = {
     {
       id: 'sc-micro-16',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       promptBefore:
         'Społeczny koszt monopolu (bezpowrotna strata społeczna, DWL) powstaje dlatego, że w porównaniu z konkurencją doskonałą monopolista',
@@ -1173,6 +1603,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-1',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'Zasoby (np. zatrudnienie, bezrobocie, majątek) pokazują stan wielkości ekonomicznej w określonym momencie czasu, natomiast strumienie (np. PKB, inwestycje, dochód) mierzą ją w',
@@ -1185,6 +1616,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-2',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore: 'Produkt Krajowy Brutto (PKB) to łączna wartość rynkowa wszystkich',
       blankAnswer: 'dóbr i usług finalnych wytworzonych na terytorium danego kraju w określonym czasie',
@@ -1196,6 +1628,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-3',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'PKB realny oblicza się poprzez wycenę bieżącej produkcji według cen stałych z wybranego roku bazowego, dzięki czemu eliminuje się wpływ',
@@ -1208,6 +1641,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-4',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore: 'Deflator PKB oblicza się jako stosunek',
       blankAnswer: 'PKB nominalnego do PKB realnego pomnożony przez 100',
@@ -1219,6 +1653,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-5',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'W rozszerzonym modelu ruchu okrężnego odpływami ze strumienia są oszczędności (S), podatki (T) i import (Im), natomiast dopływami są',
@@ -1231,6 +1666,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-6',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'Aby uniknąć podwójnego liczenia dóbr pośrednich w metodzie produkcyjnej PKB, sumuje się wyłącznie wartość dóbr finalnych albo sumę',
@@ -1243,6 +1679,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-7',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'Aby przejść od PKB w cenach rynkowych (PKB_cr) do PKB w cenach czynników produkcji (PKB_ccp), należy od PKB_cr',
@@ -1255,6 +1692,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-8',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'Aby przejść od PKB do PNB, należy dodać dochody netto z tytułu własności za granicą (Dw), a aby przejść od PNB do PNN (Dochodu Narodowego), należy odjąć',
@@ -1267,6 +1705,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-9',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       promptBefore:
         'W metodzie wydatkowej PKB (C + I + G + NX) wydatki rządowe G NIE obejmują płatności transferowych (emerytur, rent, zasiłków), ponieważ',
@@ -1279,6 +1718,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-10',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'Wskaźnik Rozwoju Społecznego (HDI) ocenia rozwój kraju w trzech wymiarach: długie i zdrowe życie (oczekiwana długość życia), wiedza (średnia i oczekiwana liczba lat edukacji) oraz',
@@ -1291,6 +1731,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-11',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'Indeks Szczęśliwej Planety (HPI, NEF 2006) oblicza się jako iloraz iloczynu odczuwalnego dobrostanu i oczekiwanej długości życia przez',
@@ -1303,6 +1744,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-12',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'Dziesiąta zasada ekonomii (krzywa Phillipsa) głosi, że w krótkim okresie społeczeństwo staje przed wymiennością (kompromisem) między',
@@ -1315,6 +1757,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-13',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'W ujęciu neoklasycznym o poziomie dochodu narodowego decyduje strona podażowa (zasoby i ich efektywność), natomiast w ujęciu keynesistowskim w krótkim okresie decyduje',
@@ -1327,6 +1770,7 @@ export const examData: ExamData = {
     {
       id: 'sc-macro-14',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       promptBefore:
         'Równowaga makroekonomiczna na wykresie 45° (krzyżu keynesowskim) ustala się w punkcie, w którym',
@@ -1345,6 +1789,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-1',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 1,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       term: 'Funkcja poznawcza vs aplikacyjna ekonomii',
       category: 'Podstawy ekonomii',
@@ -1355,6 +1801,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-2',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 1,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       term: 'Sąd pozytywny vs sąd normatywny',
       category: 'Podstawy ekonomii',
@@ -1365,6 +1813,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-3',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 2,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       term: 'Koszt alternatywny (utraconych możliwości)',
       category: 'Podstawy ekonomii',
@@ -1375,6 +1825,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-4',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 4,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       term: 'Krzywa transformacji (PPF)',
       category: 'Podstawy ekonomii',
@@ -1385,6 +1837,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-5',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'zagadnienia-wstepne-i-rynek',
       term: 'Popyt efektywny vs popyt potencjalny',
       category: 'Rynek i popyt',
@@ -1395,6 +1849,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-6',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       term: 'Równowaga rynkowa, nadwyżka i niedobór',
       category: 'Rynek i popyt',
@@ -1405,6 +1861,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-7',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       term: 'Paradoks Giffena, Veblena i spekulacyjny',
       category: 'Rynek i popyt',
@@ -1415,6 +1873,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-8',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       term: 'Cenowa elastyczność popytu (metoda punktu środkowego)',
       category: 'Elastyczność',
@@ -1427,6 +1887,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-9',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       term: 'Elastyczność dochodowa popytu i krzywa Engla',
       category: 'Elastyczność',
@@ -1438,6 +1900,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-10',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       term: 'Mieszana (krzyżowa) elastyczność popytu',
       category: 'Elastyczność',
@@ -1449,6 +1913,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-11',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       term: 'Krzywa obojętności i krańcowa stopa substytucji (MRS / Kss)',
       category: 'Teoria konsumenta',
@@ -1460,6 +1926,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-12',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       term: 'Linia ograniczenia budżetowego (linia budżetu)',
       category: 'Teoria konsumenta',
@@ -1471,6 +1939,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-13',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       term: 'Koszty księgowe, alternatywne i ekonomiczne',
       category: 'Przedsiębiorstwo i koszty',
@@ -1482,6 +1952,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-14',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       term: 'Izokwanta, MRST i izokoszta',
       category: 'Przedsiębiorstwo i koszty',
@@ -1493,6 +1965,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-15',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       term: 'Koszty stałe (FC), zmienne (VC) i koszt krańcowy (MC)',
       category: 'Przedsiębiorstwo i koszty',
@@ -1503,6 +1977,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-16',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       term: 'Optimum technologiczne (OT), ekonomiczne (OE) i cena zamknięcia (cz)',
       category: 'Przedsiębiorstwo i koszty',
@@ -1514,6 +1990,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-17',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       term: 'Korzyści i niekorzyści skali',
       category: 'Przedsiębiorstwo i koszty',
@@ -1524,6 +2002,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-18',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       term: 'Monopol czysty i monopol naturalny',
       category: 'Struktury rynku',
@@ -1534,6 +2014,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-19',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       term: 'Dyskryminacja cenowa (różnicowanie cen)',
       category: 'Struktury rynku',
@@ -1544,6 +2026,8 @@ export const examData: ExamData = {
     {
       id: 'fc-micro-20',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       term: 'Społeczny koszt monopolu (DWL) oraz instytucje ochrony rynku',
       category: 'Struktury rynku',
@@ -1559,6 +2043,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-1',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Agregacja, zasób (stock) i strumień (flow)',
       category: 'Podstawy makroekonomii',
@@ -1569,6 +2054,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-2',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Produkt Krajowy Brutto (PKB / GDP)',
       category: 'Rachunek PKB',
@@ -1580,6 +2066,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-3',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'PKB nominalny vs PKB realny',
       category: 'PKB realny i ceny',
@@ -1591,6 +2078,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-4',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Deflator PKB i deflowanie',
       category: 'PKB realny i ceny',
@@ -1603,6 +2091,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-5',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Trzy metody liczenia PKB',
       category: 'Rachunek PKB',
@@ -1613,6 +2102,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-6',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Wartość dodana (WD) i zakaz podwójnego liczenia',
       category: 'Rachunek PKB',
@@ -1624,6 +2114,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-7',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Model ruchu okrężnego: odpływy i dopływy',
       category: 'Rachunek PKB',
@@ -1634,6 +2125,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-8',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'PKB w cenach rynkowych (PKB_cr) vs w cenach czynników produkcji (PKB_ccp)',
       category: 'Rachunek PKB',
@@ -1645,6 +2137,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-9',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Produkt Narodowy Brutto (PNB / GNP)',
       category: 'Rachunek PKB',
@@ -1656,6 +2149,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-10',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Amortyzacja (Am) i Produkt Narodowy Netto (PNN / DN)',
       category: 'Rachunek PKB',
@@ -1667,6 +2161,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-11',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       term: 'Dochody Osobiste (DO) i Rozporządzalne Dochody Osobiste (RDO)',
       category: 'Rachunek PKB',
@@ -1677,6 +2172,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-12',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'MEW / NEW (Dobrobyt Ekonomiczny Netto)',
       category: 'Mierniki dobrobytu',
@@ -1687,6 +2183,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-13',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Parytet Siły Nabywczej (PPP)',
       category: 'Mierniki dobrobytu',
@@ -1697,6 +2194,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-14',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Wskaźnik Rozwoju Społecznego (HDI)',
       category: 'Mierniki dobrobytu',
@@ -1707,6 +2205,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-15',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Indeks Szczęśliwej Planety (HPI)',
       category: 'Mierniki dobrobytu',
@@ -1717,6 +2216,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-16',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Krzywa Phillipsa i NAIRU',
       category: 'Równowaga i wzrost',
@@ -1727,6 +2227,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-17',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Produkcja potencjalna (Y*) vs faktyczna (Y)',
       category: 'Równowaga i wzrost',
@@ -1737,6 +2238,7 @@ export const examData: ExamData = {
     {
       id: 'fc-macro-18',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       term: 'Mnożnik wydatków autonomicznych w gospodarce otwartej (m)',
       category: 'Równowaga i wzrost',
@@ -1754,6 +2256,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-1',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 5,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       title: 'Równowaga rynkowa i nadwyżka z równań (Batony czekoladowe — Zad. 6, Zdjęcie 2)',
       difficulty: 'podstawowe',
@@ -1792,6 +2296,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-2',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       title: 'Równowaga + elastyczność cenowa popytu metodą punktu środkowego (Dobro A — Zdjęcie 5)',
       difficulty: 'kolokwium',
@@ -1837,6 +2343,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-3',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       title: 'Tabela popytu na filmy DVD: elastyczność cenowa i dochodowa (E_08 — Zdjęcia 4 i 5)',
       difficulty: 'kolokwium',
@@ -1885,6 +2393,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-4',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 6,
       topicSlug: 'popyt-podaz-i-elastycznosc',
       title: 'Mieszana (krzyżowa) elastyczność popytu (Dobra A i B — Zdjęcie 5)',
       difficulty: 'podstawowe',
@@ -1914,6 +2424,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-5',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 8,
       topicSlug: 'teoria-konsumenta',
       title: 'Optimum konsumenta z II prawa Gossena (konsument.pptx — Slajd 25)',
       difficulty: 'średnie',
@@ -1950,6 +2462,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-6',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'przedsiebiorstwo-i-koszty',
       title: 'Zysk ekonomiczny i krótkookresowa tabela kosztów (przedsiębiorstwo.pptx — Slajd 25 i 51)',
       difficulty: 'średnie',
@@ -1987,6 +2501,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-7',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       title: 'Konkurencja doskonała — wykres OT, OE, TR, TC, VC, FC i zysk (Slajdy 71–72)',
       difficulty: 'kolokwium',
@@ -2024,6 +2540,8 @@ export const examData: ExamData = {
     {
       id: 'calc-micro-8',
       track: 'micro',
+      is1012Scope: true,
+      guidelineNumber: 9,
       topicSlug: 'struktury-rynku-i-monopol',
       title: 'Monopol algebraiczny (Slajd 80) oraz DWL na wykresie 8.11 monopol.docx (Q177–Q180)',
       difficulty: 'kolokwium',
@@ -2073,6 +2591,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-1',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       title: 'PKB realny, nominalny, stopy wzrostu i deflator (Wykład 4 • PKB Slajd 9)',
       difficulty: 'kolokwium',
@@ -2111,6 +2630,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-2',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       title: 'Metoda wartości dodanej — chleb i samochód (Wykład 4 • PKB Slajdy 19–20)',
       difficulty: 'podstawowe',
@@ -2141,6 +2661,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-3',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       title: 'Pełny łańcuch rachunku dochodu narodowego: PKB → PNB → PNN (Wykład 4 • Slajd 28)',
       difficulty: 'kolokwium',
@@ -2183,6 +2704,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-4',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       title: 'Krzyż keynesowski (AD = Y) i mnożnik w gospodarce otwartej (Wykład 4 • Slajd 87)',
       difficulty: 'kolokwium',
@@ -2218,6 +2740,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-5',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       title: 'Gospodarka 2-dobrowa od podstaw: PKB nominalny, realny, deflator i inflacja',
       difficulty: 'średnie',
@@ -2256,6 +2779,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-6',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-i-dochod-narodowy',
       title: 'Metoda wydatkowa PKB z pułapkami (transfery, dobra używane, akcje)',
       difficulty: 'podstawowe',
@@ -2284,6 +2808,7 @@ export const examData: ExamData = {
     {
       id: 'calc-macro-7',
       track: 'macro',
+      is1012Scope: false,
       topicSlug: 'pkb-realny-deflator-i-wskazniki',
       title: 'Deflowanie — odzyskiwanie PKB realnego i stopy wzrostu z deflatora',
       difficulty: 'średnie',
@@ -2311,6 +2836,704 @@ export const examData: ExamData = {
         },
       ],
       finalAnswer: 'PKB realny: 3000 mld zł (rok 1) i 3168 mld zł (rok 2). Realna stopa wzrostu = +5,60%, stopa inflacji = +4,17%.',
+    },
+    {
+      "id": "calc-micro-9",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "is1012Scope": true,
+      "guidelineNumber": 3,
+      "title": "Rachunek ekonomiczny biznesplanu (Wykład 1 — Slajd 48)",
+      "difficulty": "kolokwium",
+      "statement": "Planowany biznes: przychód roczny 300 tys. zł, koszty księgowe 180 tys. zł. Właściciel zrezygnuje z pracy za 70 tys. zł rocznie i wniesie własny kapitał 200 tys. zł, który w banku przynosiłby 10% rocznie. Oblicz zysk księgowy i ekonomiczny i oceń, czy biznes się opłaca.",
+      "given": [
+        "TR = 300 tys.",
+        "Koszty księgowe = 180 tys.",
+        "Utracona płaca = 70 tys.",
+        "Kapitał 200 tys. przy 10%"
+      ],
+      "hint": "Koszty alternatywne to to, z czego rezygnujesz: płaca i odsetki od własnego kapitału.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Zysk księgowy",
+          "explanation": "Przychód minus koszty jawne.",
+          "latex": "\\pi_{ks} = TR - K_{ks} = 300 - 180 = 120",
+          "result": "120 tys. zł"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Koszty alternatywne",
+          "explanation": "Utracona płaca oraz utracone odsetki.",
+          "latex": "K_{alt} = 70 + 0{,}10 \\cdot 200 = 90",
+          "result": "90 tys. zł"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Zysk ekonomiczny",
+          "explanation": "Zysk księgowy minus koszty alternatywne.",
+          "latex": "\\pi_{ek} = 120 - 90 = 30",
+          "result": "30 tys. zł > 0 — biznes się opłaca"
+        }
+      ],
+      "finalAnswer": "Zysk księgowy 120 tys. zł, zysk ekonomiczny 30 tys. zł > 0, więc biznes jest lepszy niż najlepsza alternatywa."
+    },
+    {
+      "id": "calc-micro-10",
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "is1012Scope": true,
+      "guidelineNumber": 4,
+      "title": "PPF: chleb i maszyny, koszt alternatywny (Wykład 1 — Slajd 37)",
+      "difficulty": "podstawowe",
+      "statement": "Punkty PPF: A (100 chleba; 0 maszyn), B (70; 10), C (30; 20). (a) Oblicz koszt alternatywny maszyn przy przejściu A→B oraz B→C. (b) Jaki kształt ma PPF i dlaczego? (c) Czy punkt (60; 15) jest osiągalny i efektywny?",
+      "given": [
+        "A (100; 0)",
+        "B (70; 10)",
+        "C (30; 20)",
+        "Punkt D (60; 15)"
+      ],
+      "hint": "Koszt alternatywny jednej maszyny = utracony chleb / przyrost maszyn.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Koszt alternatywny A→B",
+          "explanation": "Tracimy 30 chleba za 10 maszyn.",
+          "latex": "KA_{AB} = \\frac{100-70}{10-0} = 3",
+          "result": "3 chleba za maszynę"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Koszt alternatywny B→C",
+          "explanation": "Tracimy 40 chleba za 10 maszyn.",
+          "latex": "KA_{BC} = \\frac{70-30}{20-10} = 4",
+          "result": "4 chleba za maszynę — koszt rośnie, PPF jest wklęsła"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Ocena punktu D",
+          "explanation": "Na PPF między B i C (liniowa interpolacja) przy 15 maszynach chleba jest 50. D=(60;15) leży powyżej tej wartości, czyli poza PPF.",
+          "latex": "x_{PPF}(15)\\approx 50 < 60",
+          "result": "D nieosiągalny przy obecnych zasobach"
+        }
+      ],
+      "finalAnswer": "KA = 3 (A→B), 4 (B→C): rosnący koszt alternatywny, PPF wklęsła. Punkt D jest nieosiągalny; punkty wewnątrz PPF są nieefektywne."
+    },
+    {
+      "id": "calc-micro-11",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "is1012Scope": true,
+      "guidelineNumber": 5,
+      "title": "Cena min i max: wiążąca czy niewiążąca (Wykład 2 — Slajd 110)",
+      "difficulty": "podstawowe",
+      "statement": "Qd = 100 − 2P, Qs = 20 + 2P. (a) Wyznacz P* i Q*. (b) Cena maksymalna 15 — czy wiąże? Oblicz niedobór. (c) Cena minimalna 15 — czy wiąże? (d) Cena minimalna 30 — oblicz nadwyżkę.",
+      "given": [
+        "Qd = 100 − 2P",
+        "Qs = 20 + 2P"
+      ],
+      "hint": "Najpierw policz P*; wiążąca jest cena max poniżej P* oraz cena min powyżej P*.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Równowaga",
+          "explanation": "Qd = Qs.",
+          "latex": "100 - 2P = 20 + 2P \\implies P^* = 20,\\; Q^* = 60",
+          "result": "P* = 20, Q* = 60"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Cena max 15 < 20",
+          "explanation": "Wiążąca. Qd = 70, Qs = 50.",
+          "latex": "Qd - Qs = 70 - 50 = 20",
+          "result": "Niedobór 20 szt."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Cena min 15 < 20",
+          "explanation": "Niewiążąca — rynek w równowadze.",
+          "latex": "P_{min}=15 < P^*",
+          "result": "Brak skutków"
+        },
+        {
+          "stepNumber": 4,
+          "title": "Cena min 30 > 20",
+          "explanation": "Wiążąca. Qd = 40, Qs = 80.",
+          "latex": "Qs - Qd = 80 - 40 = 40",
+          "result": "Nadwyżka 40 szt."
+        }
+      ],
+      "finalAnswer": "P* = 20, Q* = 60; max 15 → niedobór 20; min 15 niewiążąca; min 30 → nadwyżka 40."
+    },
+    {
+      "id": "calc-micro-12",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "is1012Scope": true,
+      "guidelineNumber": 6,
+      "title": "Elastyczność dochodowa, prawo Engla i typ dobra (Wykład 2)",
+      "difficulty": "kolokwium",
+      "statement": "Dochód wzrósł z 2000 do 2400 zł. Wydatki na żywność wzrosły z 600 do 660 zł, a na wyjazdy z 200 do 320 zł. Policz (metodą punktu środkowego) elastyczność dochodową obu wydatków i określ typ dobra oraz zmianę udziału w budżecie.",
+      "given": [
+        "Dochód 2000→2400",
+        "Żywność 600→660",
+        "Wyjazdy 200→320"
+      ],
+      "hint": "Ey > 1 luksusowe, 0<Ey<1 konieczne, Ey<0 podrzędne.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "% zmiana dochodu",
+          "explanation": "Średnia (2000+2400)/2 = 2200.",
+          "latex": "\\%\\Delta D = \\frac{400}{2200} \\approx 18{,}2\\%",
+          "result": "18,2%"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Żywność",
+          "explanation": "Średnia 630, zmiana 60 → 9,5%.",
+          "latex": "E_y = \\frac{60/630}{400/2200} \\approx 0{,}52",
+          "result": "Ey ≈ 0,52 — konieczne; udział 30% → 27,5% (maleje)"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Wyjazdy",
+          "explanation": "Średnia 260, zmiana 120 → 46,2%.",
+          "latex": "E_y = \\frac{120/260}{400/2200} \\approx 2{,}54",
+          "result": "Ey ≈ 2,54 — luksusowe; udział 10% → 13,3% (rośnie)"
+        }
+      ],
+      "finalAnswer": "Żywność: Ey ≈ 0,52 (konieczne, udział maleje — prawo Engla); wyjazdy: Ey ≈ 2,54 (luksusowe, udział rośnie)."
+    },
+    {
+      "id": "calc-micro-13",
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "is1012Scope": true,
+      "guidelineNumber": 7,
+      "title": "Elastyczność cenowa podaży i jej determinanty (Wykład 2 — Slajd 154)",
+      "difficulty": "kolokwium",
+      "statement": "Cena rośnie z 8 do 12 zł, wielkość podaży z 60 do 100 szt. (a) Policz Esp metodą punktu środkowego i oceń elastyczność. (b) Wymień determinanty Esp.",
+      "given": [
+        "P: 8→12",
+        "Qs: 60→100"
+      ],
+      "hint": "Esp = %ΔQs / %ΔP, średnie jako baza.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "% zmiana ilości",
+          "explanation": "Średnia 80, zmiana 40.",
+          "latex": "\\%\\Delta Q_s = \\frac{40}{80} = 50\\%",
+          "result": "50%"
+        },
+        {
+          "stepNumber": 2,
+          "title": "% zmiana ceny",
+          "explanation": "Średnia 10, zmiana 4.",
+          "latex": "\\%\\Delta P = \\frac{4}{10} = 40\\%",
+          "result": "40%"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Esp",
+          "explanation": "Iloraz.",
+          "latex": "E_{sp} = \\frac{50}{40} = 1{,}25",
+          "result": "Esp = 1,25 > 1 — podaż elastyczna"
+        }
+      ],
+      "finalAnswer": "Esp = 1,25 (elastyczna). Determinanty Esp: czas (dłuższy okres → bardziej elastyczna), możliwość magazynowania, wolne moce wytwórcze, dostępność i mobilność czynników produkcji, specyfika dobra."
+    },
+    {
+      "id": "calc-micro-14",
+      "track": "micro",
+      "topicSlug": "teoria-konsumenta",
+      "is1012Scope": true,
+      "guidelineNumber": 8,
+      "title": "Linia budżetu Dk = cxQx + cyQy i podwojenie parametrów (Wykład 3 — Slajd 22)",
+      "difficulty": "podstawowe",
+      "statement": "Dk = 120 zł, cx = 6 zł, cy = 4 zł. (a) Wyznacz punkty przecięcia z osiami i nachylenie linii budżetu. (b) Co stanie się, gdy Dk, cx i cy wzrosną dwukrotnie? (c) Co stanie się, gdy tylko Dk wzrośnie do 240?",
+      "given": [
+        "Dk = 120",
+        "cx = 6",
+        "cy = 4"
+      ],
+      "hint": "Przecięcia: Dk/cx i Dk/cy; nachylenie −cx/cy.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Przecięcia i nachylenie",
+          "explanation": "Podstawiamy Qy = 0 i Qx = 0.",
+          "latex": "Q_x^{max}=\\frac{120}{6}=20,\\; Q_y^{max}=\\frac{120}{4}=30,\\; \\text{nachylenie}=-\\frac{6}{4}=-1{,}5",
+          "result": "20 szt. X lub 30 szt. Y"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Podwojenie Dk, cx, cy",
+          "explanation": "Ilorazy się nie zmieniają.",
+          "latex": "Q_x^{max}=\\frac{240}{12}=20,\\; Q_y^{max}=\\frac{240}{8}=30",
+          "result": "Linia BEZ ZMIAN (brak złudzenia pieniężnego)"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Tylko Dk = 240",
+          "explanation": "Oba przecięcia rosną dwukrotnie.",
+          "latex": "Q_x^{max}=40,\\; Q_y^{max}=60",
+          "result": "Przesunięcie równoległe na zewnątrz"
+        }
+      ],
+      "finalAnswer": "Linia: (20; 0)–(0; 30), nachylenie −1,5. Podwojenie wszystkich trzech wielkości nie zmienia linii; samo podwojenie Dk przesuwa ją równolegle na zewnątrz."
+    },
+    {
+      "id": "calc-micro-15",
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "title": "Krótki okres: Pc, Pp, Pk i próg prawa malejących przychodów (Wykład 4 — Slajd 30)",
+      "difficulty": "kolokwium",
+      "statement": "Liczba pracowników L = 1…6, produkt całkowity Pc = 10, 24, 39, 52, 60, 64. Oblicz Pp i Pk. Od którego pracownika działa prawo malejących przychodów? Przy jakim L Pp jest największy?",
+      "given": [
+        "L: 1..6",
+        "Pc: 10, 24, 39, 52, 60, 64"
+      ],
+      "hint": "Pp = Pc/L, Pk = ΔPc/ΔL.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Produkt krańcowy",
+          "explanation": "Różnice Pc.",
+          "latex": "P_k = 10,\\;14,\\;15,\\;13,\\;8,\\;4",
+          "result": "Pk: 10, 14, 15, 13, 8, 4"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Produkt przeciętny",
+          "explanation": "Pc/L.",
+          "latex": "P_p = 10,\\;12,\\;13,\\;13,\\;12,\\;10{,}7",
+          "result": "Pp: 10; 12; 13; 13; 12; 10,7"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Próg i maksimum Pp",
+          "explanation": "Pk maleje po L = 3 (maks. 15), więc od 4. pracownika.",
+          "latex": "P_k(4)=13 < P_k(3)=15,\\; P_k = P_p \\text{ przy } L=4",
+          "result": "Próg: 4. pracownik; max Pp = 13 przy L = 3–4"
+        }
+      ],
+      "finalAnswer": "Prawo malejących przychodów działa od 4. pracownika (Pk spada), Pk przecina Pp w maksimum Pp (L ≈ 4); Pc rośnie nadal."
+    },
+    {
+      "id": "calc-micro-16",
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "title": "OT vs OE przedsiębiorstwa i zysk (Wykład 4 — Slajdy 71–72)",
+      "difficulty": "kolokwium",
+      "statement": "Koszty całkowite: Q = 10, 20, 30, 40, 50 → TC = 150, 240, 330, 470, 700. Oblicz ATC i MC. Wyznacz optimum technologiczne (OT). Przy cenie P = 16 wyznacz optimum ekonomiczne (OE) i zysk.",
+      "given": [
+        "TC(10..50)",
+        "P = 16 zł"
+      ],
+      "hint": "OT: min ATC. OE: MC = P (ostatnia jednostka z MC ≤ P).",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "ATC",
+          "explanation": "TC/Q.",
+          "latex": "ATC = 15;\\;12;\\;11;\\;11{,}75;\\;14",
+          "result": "min ATC = 11 przy Q = 30"
+        },
+        {
+          "stepNumber": 2,
+          "title": "MC",
+          "explanation": "Przyrosty TC / 10.",
+          "latex": "MC(20)=9,\\;MC(30)=9,\\;MC(40)=14,\\;MC(50)=23",
+          "result": "MC rosnący"
+        },
+        {
+          "stepNumber": 3,
+          "title": "OT i OE",
+          "explanation": "OT = Q 30. Przy P=16: MC(40)=14 ≤ 16 < MC(50)=23 → OE = 40.",
+          "latex": "\\pi(40) = 16\\cdot40-470=170 > \\pi(30)=150",
+          "result": "OT: Q=30; OE: Q=40, zysk 170 zł"
+        }
+      ],
+      "finalAnswer": "OT: Q = 30 (ATC = 11). OE przy P = 16: Q = 40, zysk 170 zł. OT ≠ OE: OT minimalizuje koszt jednostkowy, OE maksymalizuje zysk."
+    },
+    {
+      "id": "calc-micro-17",
+      "track": "micro",
+      "topicSlug": "struktury-rynku-i-monopol",
+      "is1012Scope": true,
+      "guidelineNumber": 9,
+      "title": "Monopol Kc = 10Q + Q², Uc = 130Q − 0,5Q² vs konkurencja doskonała (Wykład 5 — Slajd 80)",
+      "difficulty": "kolokwium",
+      "statement": "Monopolista: Kc = 10Q + Q², przychód całkowity Uc = 130Q − 0,5Q². (a) Wyznacz Q, P i zysk monopolisty. (b) Jaki Q i P byłyby w KD (P = MC)? (c) Oceń produkcję monopolu.",
+      "given": [
+        "Kc = 10Q + Q²",
+        "Uc = 130Q − 0,5Q²"
+      ],
+      "hint": "MR = Uc′, MC = Kc′; cenę bierz z popytu P = Uc/Q.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Monopol",
+          "explanation": "MR = 130 − Q, MC = 10 + 2Q.",
+          "latex": "130-Q=10+2Q \\implies Q_m=40,\\; P_m=130-0{,}5\\cdot40=110",
+          "result": "Q = 40, P = 110"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Zysk",
+          "explanation": "Przychód minus koszt.",
+          "latex": "\\pi=110\\cdot40-(400+1600)=2400",
+          "result": "Zysk 2400"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Konkurencja doskonała",
+          "explanation": "P = MC: 130 − 0,5Q = 10 + 2Q.",
+          "latex": "120=2{,}5Q \\implies Q_{KD}=48,\\; P_{KD}=106",
+          "result": "Q = 48, P = 106"
+        }
+      ],
+      "finalAnswer": "Monopol: Q = 40, P = 110, zysk 2400. KD: Q = 48, P = 106. Monopol produkuje mniej i drożej (strata społeczna DWL)."
+    },
+  ],
+  openQuestions1012: [
+    {
+      "id": "oq-1012-1",
+      "guidelineNumber": 1,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Wyjaśnij różnicę między mikroekonomią a makroekonomią i podaj po jednym przykładzie problemu każdej z nich.",
+      "hint": "Podmiot badania, poziom agregacji.",
+      "checkpoints": [
+        "Mikro: zachowania gospodarstw domowych, firm i pojedyncze rynki",
+        "Makro: wielkości zagregowane (PKB, inflacja, bezrobocie)",
+        "Przykład mikro (np. cena na rynku jednego dobra)",
+        "Przykład makro (np. stopa bezrobocia w kraju)"
+      ],
+      "modelAnswer": "Mikroekonomia bada decyzje pojedynczych podmiotów (konsument, firma) i równowagę pojedynczych rynków, np. ustalanie ceny masła. Makroekonomia analizuje gospodarkę jako całość za pomocą agregatów, np. PKB, inflacja, bezrobocie. Różni się poziomem agregacji, nie „wielkością” podmiotu.",
+      "examTrap": "Bezrobocie w jednym zakładzie to wciąż problem decyzji firmy (mikro), a bezrobocie w kraju — makro."
+    },
+    {
+      "id": "oq-1012-2",
+      "guidelineNumber": 1,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Czym różni się sąd pozytywny od normatywnego? Odnieś to do funkcji poznawczej i aplikacyjnej ekonomii.",
+      "hint": "Jak jest vs jak być powinno.",
+      "checkpoints": [
+        "Sąd pozytywny opisuje fakty i związki, weryfikowalny empirycznie",
+        "Sąd normatywny zawiera wartościowanie („powinien”)",
+        "Funkcja poznawcza → sądy pozytywne",
+        "Funkcja aplikacyjna → rekomendacje, często normatywne"
+      ],
+      "modelAnswer": "Sąd pozytywny odpowiada na pytanie „jak jest?” i można go zweryfikować (nawet jeśli jest fałszywy). Sąd normatywny odpowiada „jak być powinno?” i zawiera ocenę. Funkcja poznawcza ekonomii opisuje i wyjaśnia zjawiska (sądy pozytywne), aplikacyjna wskazuje sposoby działania i polityki (z komponentem normatywnym).",
+      "examTrap": "Fałszywe zdanie o faktach nadal jest sądem pozytywnym."
+    },
+    {
+      "id": "oq-1012-3",
+      "guidelineNumber": 2,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Czym jest rzadkość zasobów i dlaczego prowadzi do problemu wyboru oraz kosztu alternatywnego?",
+      "hint": "Zasoby ograniczone, potrzeby nieograniczone.",
+      "checkpoints": [
+        "Definicja rzadkości: zasoby ograniczone wobec potrzeb",
+        "Konieczność wyboru",
+        "Koszt alternatywny = wartość najlepszej utraconej alternatywy",
+        "Trzy pytania: co, jak, dla kogo produkować"
+      ],
+      "modelAnswer": "Rzadkość oznacza, że zasoby (praca, kapitał, ziemia) są ograniczone, a potrzeby nieograniczone. Nie da się zaspokoić wszystkich, więc trzeba wybierać. Każdy wybór ma koszt alternatywny, czyli wartość najlepszej utraconej opcji. Każda gospodarka rozstrzyga: co, jak i dla kogo produkować.",
+      "examTrap": "Rzadkość dotyczy też bogatych gospodarek."
+    },
+    {
+      "id": "oq-1012-4",
+      "guidelineNumber": 2,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Podaj i zilustruj przykładem koszt alternatywny. Dlaczego koszt księgowy go nie uwzględnia?",
+      "hint": "Student wybiera studia zamiast pracy.",
+      "checkpoints": [
+        "Definicja kosztu alternatywnego",
+        "Przykład liczbowy",
+        "Koszt księgowy = jawne wydatki",
+        "Koszt ekonomiczny = księgowy + alternatywny"
+      ],
+      "modelAnswer": "Koszt alternatywny to wartość najlepszej utraconej alternatywy. Przykład: właściciel firmy rezygnuje z pensji 70 tys. zł — to koszt alternatywny. Koszt księgowy obejmuje tylko udokumentowane wydatki, więc go pomija. Koszt ekonomiczny = księgowy + alternatywny.",
+      "formulaLatex": "K_{ek} = K_{ks} + K_{alt}",
+      "examTrap": "Nie zapisuj kosztu alternatywnego jako sumy wszystkich utraconych opcji — tylko najlepszej."
+    },
+    {
+      "id": "oq-1012-5",
+      "guidelineNumber": 3,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Na czym polega zasada racjonalnego gospodarowania? Omów jej dwa warianty.",
+      "hint": "Maksymalizacja efektu vs minimalizacja nakładu.",
+      "checkpoints": [
+        "Cel: najlepszy stosunek efektów do nakładów",
+        "Wariant 1: maksymalizacja efektu przy danym nakładzie",
+        "Wariant 2: minimalizacja nakładu przy danym efekcie",
+        "Przykład"
+      ],
+      "modelAnswer": "Zasada racjonalnego gospodarowania wymaga osiągania jak najlepszego rezultatu przy ograniczonych zasobach. Wariant maksymalizacyjny: jak największy efekt przy danych nakładach (np. maks. produkcja przy stałym budżecie). Wariant minimalizacyjny: dany efekt jak najmniejszym nakładem (np. minimalny koszt zadanej produkcji).",
+      "examTrap": "Nie da się jednocześnie maksymalizować efektu i minimalizować nakładu — wybierz jeden wariant."
+    },
+    {
+      "id": "oq-1012-6",
+      "guidelineNumber": 3,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Oceń opłacalność biznesplanu: czym różni się zysk księgowy od ekonomicznego i kiedy firma powinna kontynuować działalność?",
+      "hint": "Slajdy 25 i 48.",
+      "checkpoints": [
+        "Zysk księgowy = TR − koszty jawne",
+        "Zysk ekonomiczny = zysk księgowy − koszty alternatywne",
+        "Zysk ekonomiczny > 0 → opłaca się; = 0 normalny zysk",
+        "Przykład liczbowy"
+      ],
+      "modelAnswer": "Zysk księgowy to przychód minus koszty jawne. Zysk ekonomiczny uwzględnia też koszty alternatywne (pensja właściciela, odsetki od kapitału). Przykład: TR 300, koszty 180, alternatywne 90: zysk księgowy 120, ekonomiczny 30 > 0 → warto. Przy zysku ekonomicznym 0 przedsiębiorca ma tylko normalny zysk.",
+      "formulaLatex": "\\pi_{ek} = TR - K_{ks} - K_{alt}",
+      "examTrap": "Dodatni zysk księgowy może oznaczać stratę ekonomiczną."
+    },
+    {
+      "id": "oq-1012-7",
+      "guidelineNumber": 4,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Zdefiniuj krzywą możliwości produkcyjnych (PPF). Co oznaczają punkty na krzywej, wewnątrz i na zewnątrz niej?",
+      "hint": "Punkty efektywne i nieefektywne.",
+      "checkpoints": [
+        "Definicja PPF",
+        "Na krzywej: efektywne wykorzystanie zasobów",
+        "Wewnątrz: nieefektywność / bezrobocie zasobów",
+        "Poza: nieosiągalne; przesunięcie przy wzroście zasobów lub technologii"
+      ],
+      "modelAnswer": "PPF pokazuje maksymalne kombinacje dwóch dóbr przy danych zasobach i technologii. Punkty na krzywej są efektywne, wewnątrz oznaczają niewykorzystanie zasobów, poza krzywą są nieosiągalne. Wzrost zasobów lub postęp techniczny przesuwa krzywą na zewnątrz.",
+      "examTrap": "Ruch wzdłuż PPF to zmiana struktury produkcji, nie wzrost gospodarczy."
+    },
+    {
+      "id": "oq-1012-8",
+      "guidelineNumber": 4,
+      "track": "micro",
+      "topicSlug": "zagadnienia-wstepne-i-rynek",
+      "question": "Dlaczego PPF jest wklęsła? Oblicz koszt alternatywny maszyn dla punktów (100 chleba; 0 maszyn), (70; 10), (30; 20).",
+      "hint": "Rosnący koszt alternatywny.",
+      "checkpoints": [
+        "KA A→B = 3 chleba/maszynę",
+        "KA B→C = 4 chleba/maszynę",
+        "Zasoby nie są doskonale substytucyjne",
+        "Wniosek: wklęsłość = rosnący KA"
+      ],
+      "modelAnswer": "Z A do B tracimy 30 chleba za 10 maszyn (3 za sztukę), z B do C 40 za 10 maszyn (4 za sztukę). Koszt rośnie, bo zasoby są przesuwane z zastosowań, w których są coraz gorsze w produkcji drugiego dobra — dlatego PPF jest wklęsła względem początku układu.",
+      "formulaLatex": "KA = \\frac{\\Delta \\text{ chleb}}{\\Delta \\text{ maszyny}}",
+      "examTrap": "Liniowa PPF oznacza stały koszt alternatywny."
+    },
+    {
+      "id": "oq-1012-9",
+      "guidelineNumber": 5,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Omów mechanizm równowagi rynkowej. Co się dzieje przy cenie powyżej i poniżej równowagi?",
+      "hint": "Nadwyżka i niedobór.",
+      "checkpoints": [
+        "Równowaga: Qd = Qs",
+        "P > P*: nadwyżka, presja na spadek ceny",
+        "P < P*: niedobór, presja na wzrost ceny",
+        "Cena jako sygnał"
+      ],
+      "modelAnswer": "W równowadze Qd = Qs i cena się nie zmienia. Powyżej P* podaż przewyższa popyt (nadwyżka) i konkurencja sprzedawców obniża cenę. Poniżej P* popyt przewyższa podaż (niedobór) i cena rośnie. Mechanizm cenowy prowadzi do równowagi.",
+      "formulaLatex": "Q_d(P^*) = Q_s(P^*)",
+      "examTrap": "Przy niedoborze liczy się Qs (krótsza strona rynku)."
+    },
+    {
+      "id": "oq-1012-10",
+      "guidelineNumber": 5,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Kiedy cena maksymalna lub minimalna jest wiążąca? Opisz skutki dla rynku.",
+      "hint": "Slajd 110.",
+      "checkpoints": [
+        "Max wiąże, gdy P_max < P*",
+        "Min wiąże, gdy P_min > P*",
+        "Skutki max: niedobór, kolejki, czarny rynek",
+        "Skutki min: nadwyżka (np. bezrobocie przy płacy min)"
+      ],
+      "modelAnswer": "Cena maksymalna jest wiążąca tylko poniżej ceny równowagi — powstaje niedobór, kolejki i czarny rynek. Cena minimalna jest wiążąca tylko powyżej równowagi — powstaje nadwyżka. W przeciwnym razie nie ma skutków, bo rynek ustala cenę równowagi.",
+      "examTrap": "Cena max powyżej P* i cena min poniżej P* są niewiążące."
+    },
+    {
+      "id": "oq-1012-11",
+      "guidelineNumber": 6,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Omów prawo popytu i dwa paradoksy: Giffena i Veblena. W czym różnią się mechanizmy?",
+      "hint": "Dobro podrzędne vs dobro prestiżowe.",
+      "checkpoints": [
+        "Prawo popytu: wyższa cena → mniejsza wielkość popytu (ceteris paribus)",
+        "Giffen: dobro podrzędne, duży udział w budżecie, dominuje efekt dochodowy",
+        "Veblen: dobro prestiżowe, wyższa cena zwiększa status",
+        "Paradoks spekulacyjny: oczekiwanie wzrostu ceny"
+      ],
+      "modelAnswer": "Prawo popytu mówi, że przy innych czynnikach stałych wzrost ceny zmniejsza wielkość popytu. Paradoks Giffena: dobro podrzędne o dużym udziale w budżecie — wzrost ceny obniża realny dochód i konsument kupuje więcej tego taniego dobra. Veblena: dobro luksusowe kupowane dla prestiżu — wyższa cena zwiększa popyt. Spekulacyjny: konsument kupuje więcej, bo oczekuje dalszego wzrostu ceny.",
+      "examTrap": "Nie myl Giffena (dobro podrzędne, bieda) z Veblenem (luksus)."
+    },
+    {
+      "id": "oq-1012-12",
+      "guidelineNumber": 6,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Wyjaśnij efekt owczego pędu i snobizmu oraz prawo Engla.",
+      "hint": "Zewnętrzne efekty popytu i struktura wydatków.",
+      "checkpoints": [
+        "Owczy pęd: popyt rośnie, bo kupują inni",
+        "Snobizm: popyt maleje, gdy kupuje wielu — wyróżnienie",
+        "Prawo Engla: udział wydatków na żywność maleje wraz z dochodem",
+        "Ey: konieczne 0–1, luksusowe >1, podrzędne <0"
+      ],
+      "modelAnswer": "Owczy pęd (bandwagon) zwiększa popyt jednostki wraz z popytem innych; snobizm go zmniejsza, bo dobro traci wyjątkowość. Prawo Engla: wraz ze wzrostem dochodu wydatki na żywność rosną wolniej niż dochód, więc ich udział maleje (Ey < 1).",
+      "formulaLatex": "E_y = \\frac{\\%\\Delta Q}{\\%\\Delta D}",
+      "examTrap": "Wydatki na żywność rosną kwotowo — maleje tylko ich udział."
+    },
+    {
+      "id": "oq-1012-13",
+      "guidelineNumber": 6,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Omów trzy elastyczności popytu: cenową, dochodową i mieszaną. Jak interpretujemy ich wartości?",
+      "hint": "Wzory bez rozpisywania symboli!",
+      "checkpoints": [
+        "Cenowa: %ΔQ / %ΔP, |E|>1 elastyczny, <1 nieelastyczny",
+        "Dochodowa: znak i wielkość określają typ dobra",
+        "Mieszana: >0 substytuty, <0 komplementy",
+        "Wpływ na przychód"
+      ],
+      "modelAnswer": "Elastyczność cenowa popytu to stosunek procentowej zmiany ilości do procentowej zmiany ceny własnej: popyt jest elastyczny, gdy |E| > 1 (obniżka ceny zwiększa przychód), nieelastyczny, gdy |E| < 1. Dochodowa: Ey > 1 luksusowe, 0–1 konieczne, < 0 podrzędne. Mieszana: Exy > 0 substytuty, < 0 komplementy.",
+      "formulaLatex": "E_{dp}=\\frac{\\%\\Delta Q_x}{\\%\\Delta P_x},\\quad E_y=\\frac{\\%\\Delta Q}{\\%\\Delta D},\\quad E_{xy}=\\frac{\\%\\Delta Q_x}{\\%\\Delta P_y}",
+      "examTrap": "Wzory będą na kolokwium bez opisów symboli — ćwicz rozpoznawanie, który to który."
+    },
+    {
+      "id": "oq-1012-14",
+      "guidelineNumber": 7,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Zdefiniuj elastyczność cenową podaży i wskaż jej determinanty.",
+      "hint": "Slajd 154.",
+      "checkpoints": [
+        "Esp = %ΔQs / %ΔP",
+        "Esp > 1 elastyczna, < 1 nieelastyczna",
+        "Czas jako główna determinanta",
+        "Wolne moce, magazynowanie, dostępność czynników"
+      ],
+      "modelAnswer": "Elastyczność cenowa podaży to stosunek procentowej zmiany wielkości podaży do procentowej zmiany ceny. Wzrasta z długością okresu, z możliwością magazynowania, z posiadaniem wolnych mocy wytwórczych i łatwością pozyskania czynników produkcji. Podaż ziemi w krótkim okresie jest niemal nieelastyczna.",
+      "formulaLatex": "E_{sp}=\\frac{\\%\\Delta Q_s}{\\%\\Delta P}",
+      "examTrap": "Elastyczność podaży jest zwykle dodatnia — nie zapisuj minusa."
+    },
+    {
+      "id": "oq-1012-15",
+      "guidelineNumber": 7,
+      "track": "micro",
+      "topicSlug": "popyt-podaz-i-elastycznosc",
+      "question": "Czym różni się zmiana wielkości podaży od zmiany podaży? Podaj determinanty przesunięcia krzywej.",
+      "hint": "Ruch wzdłuż vs przesunięcie.",
+      "checkpoints": [
+        "Zmiana ceny własnej → ruch wzdłuż krzywej",
+        "Determinanty przesuwają krzywą",
+        "Koszty czynników, technologia",
+        "Podatki, dotacje, oczekiwania, liczba producentów"
+      ],
+      "modelAnswer": "Zmiana ceny własnej powoduje zmianę wielkości podaży — ruch wzdłuż krzywej. Zmiana technologii, cen czynników, podatków i dotacji, liczby producentów lub oczekiwań przesuwa całą krzywą (zmiana podaży). Np. postęp technologiczny przesuwa krzywą w prawo.",
+      "examTrap": "Dochód konsumentów przesuwa popyt, nie podaż."
+    },
+    {
+      "id": "oq-1012-16",
+      "guidelineNumber": 8,
+      "track": "micro",
+      "topicSlug": "teoria-konsumenta",
+      "question": "Przedstaw linię budżetu konsumenta Dk = cxQx + cyQy. Co się z nią dzieje przy zmianie Dk, cx lub cy oraz przy podwojeniu wszystkich trzech?",
+      "hint": "Slajd 22.",
+      "checkpoints": [
+        "Przecięcia Dk/cx i Dk/cy, nachylenie −cx/cy",
+        "Zmiana Dk: przesunięcie równoległe",
+        "Zmiana ceny: obrót linii",
+        "Podwojenie Dk, cx, cy: bez zmian"
+      ],
+      "modelAnswer": "Linia budżetu to zbiór koszyków wyczerpujących dochód. Wzrost dochodu przesuwa ją równolegle na zewnątrz, zmiana ceny jednego dobra obraca ją wokół punktu na osi drugiego dobra. Podwojenie Dk, cx i cy nie zmienia przecięć z osiami, więc linia pozostaje bez zmian.",
+      "formulaLatex": "D_k = c_x Q_x + c_y Q_y",
+      "examTrap": "Nie mylić przesunięcia (dochód) z obrotem (cena)."
+    },
+    {
+      "id": "oq-1012-17",
+      "guidelineNumber": 8,
+      "track": "micro",
+      "topicSlug": "teoria-konsumenta",
+      "question": "Sformułuj I i II prawo Gossena. Jak wyznaczamy optimum konsumenta?",
+      "hint": "Użyteczność krańcowa i równowaga konsumenta.",
+      "checkpoints": [
+        "I prawo: malejąca użyteczność krańcowa",
+        "II prawo: MUx/cx = MUy/cy",
+        "Wykorzystanie całego dochodu (linia budżetu)",
+        "Interpretacja: równa „użyteczność z zł” z każdego dobra"
+      ],
+      "modelAnswer": "I prawo Gossena: wraz ze wzrostem spożycia dobra jego użyteczność krańcowa maleje. II prawo (optimum): konsument maksymalizuje użyteczność całkowitą, gdy stosunki użyteczności krańcowych do cen są równe we wszystkich dobrach i cały dochód jest wydany. Gdy MUx/cx > MUy/cy, opłaca się kupić więcej X kosztem Y.",
+      "formulaLatex": "\\frac{MU_x}{c_x}=\\frac{MU_y}{c_y}\\quad\\text{oraz}\\quad D_k=c_xQ_x+c_yQ_y",
+      "examTrap": "II prawo wymaga równych stosunków MU/c, a nie równych MU."
+    },
+    {
+      "id": "oq-1012-18",
+      "guidelineNumber": 9,
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "question": "Wyjaśnij prawo malejących przychodów w krótkim okresie i zależności między Pc, Pp i Pk.",
+      "hint": "Slajd 30.",
+      "checkpoints": [
+        "Co najmniej jeden czynnik stały",
+        "Pk maleje od pewnego momentu",
+        "Pk = Pp w maksimum Pp",
+        "Pc rośnie, dopóki Pk > 0"
+      ],
+      "modelAnswer": "Prawo malejących przychodów: przy co najmniej jednym stałym czynniku (np. kapitał) kolejne jednostki zmiennego czynnika dają coraz mniejszy przyrost produkcji (Pk maleje). Pk przecina Pp w jego maksimum. Pc rośnie, dopóki Pk jest dodatni, i osiąga maksimum, gdy Pk = 0.",
+      "formulaLatex": "P_p=\\frac{P_c}{L},\\quad P_k=\\frac{\\Delta P_c}{\\Delta L}",
+      "examTrap": "Malejący Pk nie oznacza malejącego Pc."
+    },
+    {
+      "id": "oq-1012-19",
+      "guidelineNumber": 9,
+      "track": "micro",
+      "topicSlug": "przedsiebiorstwo-i-koszty",
+      "question": "Omów rodzaje kosztów oraz różnicę między optimum technologicznym (OT) a ekonomicznym (OE).",
+      "hint": "Koszty stałe, zmienne, MC; min ATC vs zysk max.",
+      "checkpoints": [
+        "FC, VC, TC, ATC, MC",
+        "OT: min ATC (MC = ATC)",
+        "OE: MC = MR (P w KD), maksymalny zysk",
+        "W KD długookresowo OT = OE"
+      ],
+      "modelAnswer": "Koszty całkowite TC = FC + VC; koszt przeciętny ATC = TC/Q; krańcowy MC = ΔTC/ΔQ. Optimum technologiczne to produkcja minimalizująca ATC (MC = ATC). Optimum ekonomiczne to produkcja maksymalizująca zysk, gdzie MC = MR (w KD MC = P). OT i OE zbiegają się w równowadze długookresowej konkurencji doskonałej.",
+      "formulaLatex": "TC=FC+VC,\\quad ATC=\\frac{TC}{Q},\\quad MC=\\frac{\\Delta TC}{\\Delta Q}",
+      "examTrap": "OE zależy od ceny rynkowej, OT od struktury kosztów."
+    },
+    {
+      "id": "oq-1012-20",
+      "guidelineNumber": 9,
+      "track": "micro",
+      "topicSlug": "struktury-rynku-i-monopol",
+      "question": "Porównaj konkurencję doskonałą z monopolem czystym. Dla Kc = 10Q + Q² i Uc = 130Q − 0,5Q² wyznacz równowagę monopolisty.",
+      "hint": "Slajd 80.",
+      "checkpoints": [
+        "KD: cenobiorca, P = MC",
+        "Monopol: MR = MC, P z popytu, P > MC",
+        "Q = 40, P = 110, zysk 2400",
+        "Strata społeczna (DWL)"
+      ],
+      "modelAnswer": "W KD firma jest cenobiorcą i produkuje, gdzie P = MC. Monopolista wybiera Q z MR = MC, a cenę odczytuje z popytu (P > MC). Tu MR = 130 − Q, MC = 10 + 2Q, więc Q = 40, P = 110, zysk = 4400 − 2000 = 2400. W KD Q = 48, P = 106. Monopol produkuje mniej i drożej — powstaje strata społeczna (DWL).",
+      "formulaLatex": "MR = MC,\\quad P = P(Q)",
+      "examTrap": "Cena monopolu nie wynika z MR = MC, tylko z krzywej popytu."
     },
   ],
 };

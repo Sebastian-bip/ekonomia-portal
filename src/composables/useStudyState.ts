@@ -6,6 +6,8 @@ export type FontScale = 'standard' | 'large';
 const COLOR_SCHEME_KEY = 'color-scheme';
 const FONT_SCALE_KEY = 'ekonomia-font-scale';
 const PROGRESS_KEY = 'ekonomia-completed-topics';
+const GUIDELINES_1012_KEY = 'ekonomia-completed-guidelines-10-12';
+const EXAM_SHEET_MODE_KEY = 'ekonomia-exam-sheet-mode-10-12';
 
 function safeGetStorage(key: string): string | null {
   try {
@@ -56,6 +58,21 @@ function readCompletedTopics(): string[] {
   }
 }
 
+function readCompletedGuidelines(): string[] {
+  const raw = safeGetStorage(GUIDELINES_1012_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function readExamSheetMode(): boolean {
+  return safeGetStorage(EXAM_SHEET_MODE_KEY) === 'true';
+}
+
 const storedScheme = ref<StoredColorScheme>(
   typeof window !== 'undefined' ? readStoredScheme() : null,
 );
@@ -65,6 +82,12 @@ const systemScheme = ref<'light' | 'dark'>(
 const fontScale = ref<FontScale>(typeof window !== 'undefined' ? readFontScale() : 'standard');
 const completedTopics = ref<string[]>(
   typeof window !== 'undefined' ? readCompletedTopics() : [],
+);
+const completedGuidelines = ref<string[]>(
+  typeof window !== 'undefined' ? readCompletedGuidelines() : [],
+);
+const examSheetMode = ref<boolean>(
+  typeof window !== 'undefined' ? readExamSheetMode() : false,
 );
 
 let initialized = false;
@@ -113,6 +136,10 @@ export function initStudyState(): void {
       syncFontScaleAttr(fontScale.value);
     } else if (event.key === PROGRESS_KEY) {
       completedTopics.value = readCompletedTopics();
+    } else if (event.key === GUIDELINES_1012_KEY) {
+      completedGuidelines.value = readCompletedGuidelines();
+    } else if (event.key === EXAM_SHEET_MODE_KEY) {
+      examSheetMode.value = readExamSheetMode();
     }
   });
 }
@@ -176,16 +203,46 @@ export function useStudyState() {
     safeSetStorage(PROGRESS_KEY, JSON.stringify(completedTopics.value));
   }
 
+  function isGuidelineCompleted(id: string): boolean {
+    return completedGuidelines.value.includes(id);
+  }
+
+  function toggleGuidelineCompleted(id: string): void {
+    const set = new Set(completedGuidelines.value);
+    if (set.has(id)) {
+      set.delete(id);
+    } else {
+      set.add(id);
+    }
+    completedGuidelines.value = Array.from(set);
+    safeSetStorage(GUIDELINES_1012_KEY, JSON.stringify(completedGuidelines.value));
+  }
+
+  function setExamSheetMode(enabled: boolean): void {
+    examSheetMode.value = enabled;
+    safeSetStorage(EXAM_SHEET_MODE_KEY, String(enabled));
+  }
+
+  function toggleExamSheetMode(): void {
+    setExamSheetMode(!examSheetMode.value);
+  }
+
   return {
     storedScheme,
     systemScheme,
     resolvedScheme,
     fontScale,
     completedTopics,
+    completedGuidelines,
+    examSheetMode,
     toggleColorScheme,
     toggleFontScale,
     isTopicCompleted,
     toggleTopicCompleted,
+    isGuidelineCompleted,
+    toggleGuidelineCompleted,
+    setExamSheetMode,
+    toggleExamSheetMode,
     openGlobalSearch,
   };
 }
